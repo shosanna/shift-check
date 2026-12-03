@@ -896,7 +896,8 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
 
 <div id="notesapp">
   <div class="clock"><span class="t" id="nclock">00:00</span><span class="p" id="nplan"></span></div>
-  <div><button onclick="NotesView.send(-1)">◂ Prev</button><button onclick="NotesView.send(1)">Next ▸</button><button onclick="NotesView.reset()">Reset timer</button></div>
+  <div><button onclick="NotesView.send(-1)">◂ Prev</button><button onclick="NotesView.send(1)">Next ▸</button><button onclick="NotesView.reset()">Reset timer</button><button onclick="NotesView.close()">✕ Close notes (N / Esc)</button></div>
+  <p class="small muted" style="margin-top:8px">Tip: drag this window to your laptop screen and share only the slides window. ← → here also move the slides.</p>
   <h2 id="ntitle"></h2>
   <ul class="nb" id="nbody"></ul>
   <div class="next" id="nnext"></div>
@@ -955,7 +956,8 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
       document.getElementById('ntitle').textContent=(n+1)+'. '+s.dataset.title;
       document.getElementById('nbody').innerHTML=(s.querySelector('.notes')||{}).innerHTML||'';
       const nx=slides[n+1];document.getElementById('nnext').textContent=nx?('Next: '+nx.dataset.title):'Last slide';};
-    window.NotesView={send(d){ch&&ch.postMessage({type:'nav',d})},reset(){t0=Date.now();slideStart=Date.now()}};
+    window.NotesView={send(d){ch&&ch.postMessage({type:'nav',d})},reset(){t0=Date.now();slideStart=Date.now()},
+      close(){window.close(); setTimeout(()=>{location.href=location.pathname+(slides[cur]?'#'+slides[cur].id:'')},150)}};
     if(ch){ch.onmessage=m=>{if(m.data.type==='slide')show(m.data.i)};ch.postMessage({type:'hello'})}
     show(Math.max(0,slides.findIndex(s=>'#'+s.id===location.hash)));
     setInterval(()=>{const el=(Date.now()-t0)/1000,sl=(Date.now()-slideStart)/1000,pl=planned[cur]*60;
@@ -964,7 +966,7 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
       const p=document.getElementById('nplan');
       p.innerHTML='this slide '+fmt(sl)+' / plan '+fmt(pl)+' · should be done by '+fmt(before)+' · total plan '+fmt(total*60);
       p.classList.toggle('late',el>before+30);},500);
-    document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();NotesView.send(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();NotesView.send(-1)}});
+    document.addEventListener('keydown',e=>{if(['n','N','Escape'].includes(e.key)){e.preventDefault();NotesView.close();return}if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();NotesView.send(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();NotesView.send(-1)}});
   }
   if(new URLSearchParams(location.search).has('present')) Deck.start();
 })();
