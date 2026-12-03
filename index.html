@@ -30,11 +30,15 @@
 
   /* nav */
   nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap}
+  nav.top .wrap{display:flex;align-items:center;gap:4px;height:56px;overflow-x:auto;white-space:nowrap;max-width:1320px}
   nav.top .brand{font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
   nav.top .brand i{width:12px;height:12px;border-radius:50%;background:var(--pink);display:inline-block}
-  nav.top a.l{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+  nav.top a.l{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500}
   nav.top a.l:hover{color:var(--ink)}
+  nav.top a.l{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px}
+  nav.top a.l .pn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--muted)}
+  nav.top a.l.on{background:var(--pink-soft);color:var(--pink-ink)}
+  nav.top a.l.on .pn{background:var(--pink);border-color:var(--pink);color:#fff}
   .presentbtn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter;cursor:pointer}
 
   /* slides */
@@ -226,16 +230,15 @@
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="#s1"><i></i>End-of-shift check</a>
-  <a class="l" href="#s2">Discovery</a>
-  <a class="l" href="#s5">The product</a>
-  <a class="l" href="#s6">Demo</a>
-  <a class="l" href="#s8">Production</a>
-  <a class="l" href="#s10">Adoption</a>
-  <a class="l" href="#s11">How I work</a>
+  <a class="l" href="#s2" data-part="1"><span class="pn">1</span>The problem</a>
+  <a class="l" href="#s5" data-part="2"><span class="pn">2</span>The solution</a>
+  <a class="l" href="#s8" data-part="3"><span class="pn">3</span>Under the hood</a>
+  <a class="l" href="#s9" data-part="4"><span class="pn">4</span>Path to production</a>
+  <a class="l" href="#s11" data-part="5"><span class="pn">5</span>How I work</a>
   <button class="presentbtn" onclick="Deck.start()" title="Keyboard: P">Present ▸</button>
 </div></nav>
 
-<!-- ============ PART 1: FINDING THE PROBLEM ============ -->
+<!-- ============ PART 1: THE PROBLEM ============ -->
 
 <section class="slide hero" id="s1" data-title="Opening story" data-min="0.75">
 <div class="wrap">
@@ -262,9 +265,9 @@
 </div>
 </section>
 
-<section class="slide" id="s2" data-title="Starting from zero" data-min="1.5">
+<section class="slide" id="s2" data-part="1" data-title="Starting from zero" data-min="1.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">1</span>Finding the problem</p>
+  <p class="eyebrow"><span class="n">1</span>The problem</p>
   <h2>I had no hospitality background, so I let the evidence pick the problem.</h2>
   <div class="grid g3" style="margin-top:26px">
     <div class="card"><div class="k">Buyers</div><h3>Managers and owners</h3><p class="small muted">Verified reviews of Mews (Hotel Tech Report and others): what the people who pay ask for.</p></div>
@@ -299,9 +302,9 @@
 </div>
 </section>
 
-<section class="slide" id="s3" data-title="What the evidence said" data-min="2">
+<section class="slide" id="s3" data-part="1" data-title="What the evidence said" data-min="2">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">1</span>Finding the problem</p>
+  <p class="eyebrow"><span class="n">1</span>The problem</p>
   <h2>The pain clusters where information <span class="hl">changes hands</span>.</h2>
   <div class="split" style="margin-top:24px">
     <div>
@@ -344,9 +347,9 @@
 </div>
 </section>
 
-<section class="slide" id="s4" data-title="Three candidates, one choice" data-min="2.5">
+<section class="slide" id="s4" data-part="1" data-title="Three candidates, one choice" data-min="2.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">1</span>Finding the problem</p>
+  <p class="eyebrow"><span class="n">1</span>The problem</p>
   <h2>Three ideas came out of the data. I built one.</h2>
   <div class="grid g3" style="margin-top:24px">
     <div class="card pink">
@@ -396,11 +399,11 @@
 </div>
 </section>
 
-<!-- ============ PART 2: WHAT I BUILT ============ -->
+<!-- ============ PART 2: THE SOLUTION ============ -->
 
-<section class="slide" id="s5" data-title="The product in one picture" data-min="1.5">
+<section class="slide" id="s5" data-part="2" data-title="The product in one picture" data-min="1.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <p class="eyebrow"><span class="n">2</span>The solution</p>
   <h2>Before you go home, one button shows what to fix.</h2>
   <div class="split" style="margin-top:26px">
     <div>
@@ -441,9 +444,9 @@
 </div>
 </section>
 
-<section class="slide" id="s6" data-title="Live demo" data-min="6.5">
+<section class="slide" id="s6" data-part="2" data-title="Live demo" data-min="6.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <p class="eyebrow"><span class="n">2</span>The solution</p>
   <h2>Live demo</h2>
   <div class="split" style="margin-top:22px">
     <div>
@@ -483,9 +486,9 @@
 </div>
 </section>
 
-<section class="slide" id="s6b" data-title="Designing for the person at the desk" data-min="2">
+<section class="slide" id="s6b" data-part="2" data-title="Designing for the person at the desk" data-min="2">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <p class="eyebrow"><span class="n">2</span>The solution</p>
   <h2>The prototype explains itself. The real product has to help her finish.</h2>
   <p class="lead" style="font-size:17px;margin-bottom:18px">Today's list was built to be checked and demoed: every item shows its rule and where the change came from. At 22:30 the receptionist needs something else: <b>what to do, where, and how long it takes</b>. The "why" should be one tap away, not on every card.</p>
   <div class="mocks">
@@ -541,9 +544,9 @@
 </div>
 </section>
 
-<section class="slide" id="s7" data-title="Key decisions and trade-offs" data-min="2">
+<section class="slide" id="s7" data-part="2" data-title="Key decisions and trade-offs" data-min="2">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <p class="eyebrow"><span class="n">2</span>The solution</p>
   <h2>The decisions that shaped it, and what each one cost.</h2>
   <div class="decision" style="margin-top:22px">
     <div class="h">Decision</div><div class="h">What I gave up</div><div class="h">Why</div>
@@ -572,11 +575,11 @@
 </div>
 </section>
 
-<!-- ============ PART 3: MAKING IT REAL ============ -->
+<!-- ============ PART 3: UNDER THE HOOD (s8–s8c) · PART 4: PATH TO PRODUCTION (s9–s10) ============ -->
 
-<section class="slide" id="s8" data-title="Architecture" data-min="1.5">
+<section class="slide" id="s8" data-part="3" data-title="Architecture" data-min="1.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <p class="eyebrow"><span class="n">3</span>Under the hood</p>
   <h2>Small on purpose: one core, two front ends, every run measured.</h2>
   <div class="split" style="margin-top:22px">
     <div class="arch">
@@ -647,9 +650,9 @@ Never blame a person. If the note came from the booking channel import, say the 
 </div>
 </section>
 
-<section class="slide" id="s8b" data-title="Under the hood" data-min="1.5">
+<section class="slide" id="s8b" data-part="3" data-title="The API and one AI item, step by step" data-min="1.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <p class="eyebrow"><span class="n">3</span>Under the hood</p>
   <h2>What the Mews API gave me shaped the design.</h2>
   <div class="split" style="margin-top:20px;grid-template-columns:1fr 1fr">
     <div>
@@ -729,9 +732,9 @@ Notes:
 </div>
 </section>
 
-<section class="slide" id="s8c" data-title="How I know the AI check works" data-min="2">
+<section class="slide" id="s8c" data-part="3" data-title="How I know the AI check works" data-min="2">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <p class="eyebrow"><span class="n">3</span>Under the hood</p>
   <h2>How I know the AI check works.</h2>
   <div class="split" style="margin-top:20px;grid-template-columns:1.05fr .95fr;gap:28px">
     <div class="evloop">
@@ -780,9 +783,9 @@ Notes:
 </div>
 </section>
 
-<section class="slide" id="s9" data-title="Ready for production?" data-min="2">
+<section class="slide" id="s9" data-part="4" data-title="Ready for production?" data-min="2">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <p class="eyebrow"><span class="n">4</span>Path to production</p>
   <h2>How I know it works, how I'd know it's healthy, and what breaks first.</h2>
   <div class="grid g3" style="margin-top:24px">
     <div class="card">
@@ -880,9 +883,9 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
 </div>
 </section>
 
-<section class="slide" id="s10" data-title="Adoption and measurement" data-min="2.5">
+<section class="slide" id="s10" data-part="4" data-title="Adoption and measurement" data-min="2.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <p class="eyebrow"><span class="n">4</span>Path to production</p>
   <h2>Measure what gets fixed, not what gets flagged.</h2>
   <div class="k" style="margin-top:18px">From prototype to rollout <span class="tag me">my proposal</span></div>
   <div class="journey" style="margin-top:14px">
@@ -919,11 +922,11 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
 </div>
 </section>
 
-<!-- ============ PART 4: HOW I WORK ============ -->
+<!-- ============ PART 5: HOW I WORK ============ -->
 
-<section class="slide" id="s11" data-title="Building with AI" data-min="2">
+<section class="slide" id="s11" data-part="5" data-title="Building with AI" data-min="2">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">4</span>How I work</p>
+  <p class="eyebrow"><span class="n">5</span>How I work</p>
   <h2>AI made me fast. It was also wrong, and catching it was my job.</h2>
   <div class="grid g4" style="margin-top:22px">
     <div class="card"><div class="big">117</div><p class="small muted" style="margin:6px 0 0">snippets gathered and first-pass coded by AI, then checked by me</p></div>
@@ -964,9 +967,9 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
 </div>
 </section>
 
-<section class="slide" id="s12" data-title="No PM, no designer · what's next" data-min="1.5">
+<section class="slide" id="s12" data-part="5" data-title="No PM, no designer · what's next" data-min="1.5">
 <div class="wrap">
-  <p class="eyebrow"><span class="n">4</span>How I work</p>
+  <p class="eyebrow"><span class="n">5</span>How I work</p>
   <h2>Without a PM or a designer, the evidence and the users kept me honest.</h2>
   <div class="split" style="margin-top:22px">
     <div class="grid g2">
@@ -1060,6 +1063,18 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
     step(d){this.go(i+d)}
   };
   window.Deck=Deck;
+  /* highlight the current part in the top menu while scrolling */
+  (function(){
+    const links=[...document.querySelectorAll('nav.top a.l[data-part]')];
+    let ticking=false;
+    const update=()=>{ticking=false;
+      const y=window.innerHeight*0.4; let part='';
+      for(const sl of slides){const r=sl.getBoundingClientRect(); if(r.top<=y && r.bottom>y){part=sl.dataset.part||'';break;}}
+      links.forEach(a=>a.classList.toggle('on',a.dataset.part===part));};
+    window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+    window.addEventListener('resize',update); update();
+  })();
+
   window.addEventListener('resize',()=>{if(document.body.classList.contains('present'))Deck.fit()});
   window.addEventListener('load',()=>{if(document.body.classList.contains('present'))Deck.fit()});
 
