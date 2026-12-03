@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>End-of-shift check · Product Builder take-home</title>
+<meta name="description" content="A private 'fix before you go' list for the person leaving the front desk. Take-home presentation, December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16142b; --ink-2:#3c3a55; --muted:#6c6a84; --line:#e6e3ef;
+    --bg:#ffffff; --bg-soft:#f7f5fb; --card:#ffffff;
+    --pink:#ff4f80; --pink-soft:#ffe8ef; --pink-ink:#c2184f;
+    --violet:#5b4bdb; --violet-soft:#eeebff;
+    --green:#14866d; --green-soft:#e3f5ef;
+    --amber:#b86e00; --amber-soft:#fff3dc;
+    --red:#d33a4a;
+    --radius:16px; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img,video{max-width:100%;display:block}
+  a{color:var(--pink-ink)}
+  code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap}
+  nav.top .brand{font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+  nav.top .brand i{width:12px;height:12px;border-radius:50%;background:var(--pink);display:inline-block}
+  nav.top a.l{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}
+  nav.top a.l:hover{color:var(--ink)}
+  .presentbtn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter;cursor:pointer}
+
+  /* slides */
+  section.slide{padding:88px 0;border-top:1px solid var(--line)}
+  section.slide:nth-of-type(even){background:var(--bg-soft)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-ink);margin:0 0 14px;display:flex;gap:10px;align-items:center}
+  .eyebrow .n{background:var(--ink);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;letter-spacing:0}
+  h1,h2{letter-spacing:-.02em;line-height:1.15;margin:0 0 18px}
+  h1{font-size:clamp(36px,5.4vw,64px);font-weight:800}
+  h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;max-width:900px}
+  h3{font-size:19px;margin:0 0 8px;font-weight:700}
+  p{margin:0 0 14px}
+  .lead{font-size:20px;color:var(--ink-2);max-width:820px}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+  .hl{background:linear-gradient(transparent 60%,var(--pink-soft) 60%)}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+  @media (max-width:860px){.g2,.g3,.g4,.split{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card.pink{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+  .card .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .card ul{margin:6px 0 0;padding-left:18px} .card li{margin:3px 0}
+  ul.clean{list-style:none;padding:0;margin:0} ul.clean li{padding:7px 0 7px 26px;position:relative}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2);margin:2px 4px 2px 0}
+  .tag.ev{background:var(--green-soft);border-color:#bfe6da;color:var(--green)}
+  .tag.as{background:var(--amber-soft);border-color:#f3dba8;color:var(--amber)}
+  .tag.me{background:var(--violet-soft);border-color:#d8d2ff;color:var(--violet)}
+  .tag.pk{background:var(--pink-soft);border-color:#ffc6d6;color:var(--pink-ink)}
+  blockquote{margin:0;padding:16px 20px;border-left:4px solid var(--pink);background:var(--pink-soft);border-radius:0 12px 12px 0;font-size:18px}
+  blockquote cite{display:block;font-size:13px;color:var(--muted);font-style:normal;margin-top:6px}
+  .big{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .shot{border-radius:14px;border:1px solid #2a2a2a;box-shadow:0 20px 40px -20px rgba(22,20,43,.45)}
+  figure{margin:0} figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* details */
+  details.more{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  details.more>summary{cursor:pointer;list-style:none;padding:12px 18px;font-weight:600;font-size:15px;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+  details.more>summary::-webkit-details-marker{display:none}
+  details.more>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);font-weight:700}
+  details.more[open]>summary::before{content:"–"}
+  details.more .body{padding:0 18px 18px;font-size:15px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  pre{background:#16142b;color:#ecebf5;padding:16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.55}
+  pre .c{color:#9b98b8}
+
+  /* bars */
+  .bars{display:grid;gap:8px}
+  .bar{display:grid;grid-template-columns:170px 1fr 34px;align-items:center;gap:10px;font-size:14px}
+  .bar .t{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+  .bar .t i{display:block;height:100%;background:var(--violet);border-radius:6px}
+  .bar.hot .t i{background:var(--pink)}
+  .bar b{font-variant-numeric:tabular-nums}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px;counter-reset:f}
+  .flow .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+  .flow .st::before{counter-increment:f;content:counter(f);position:absolute;top:-12px;left:14px;background:var(--pink);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+  @media (max-width:860px){.flow{grid-template-columns:1fr 1fr}}
+
+  /* arch */
+  .arch{display:grid;gap:10px}
+  .arch .row{display:grid;gap:10px}
+  .arch .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);font-size:14.5px}
+  .arch .box b{display:block;font-size:15px}
+  .arch .box code{font-size:12px;color:var(--muted)}
+  .arch .down{text-align:center;color:var(--muted);font-size:18px;line-height:1}
+  .arch .ai{border-color:var(--violet);background:var(--violet-soft)}
+  .arch .src{border-style:dashed}
+  .arch .met{border-color:var(--green);background:var(--green-soft)}
+
+  /* steps */
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+  ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+  ol.steps li .w{font-size:13px;color:var(--muted)}
+
+  .decision{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .decision>div{padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+  .decision .h{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:var(--bg-soft)}
+  .decision .d{font-weight:700}
+  @media (max-width:860px){.decision{grid-template-columns:1fr}}
+
+  .hero{background:var(--ink);color:#fff;padding:110px 0 90px!important;border-top:0!important}
+  .hero .eyebrow{color:#ff9ab6}
+  .hero h1{color:#fff;max-width:920px}
+  .hero .lead{color:#d7d4ea}
+  .hero blockquote{background:rgba(255,255,255,.06);color:#fff;border-left-color:var(--pink)}
+  .hero blockquote cite{color:#b8b4d4}
+  .hero details.more{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15)}
+  .hero details.more>summary{color:#e4e1f5}
+  .hero details.more>summary::before{background:transparent;border-color:rgba(255,255,255,.3)}
+  .hero .titleband{margin-top:46px;padding-top:30px;border-top:1px solid rgba(255,255,255,.15);display:flex;gap:30px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+  .hero .titleband .name{font-size:28px;font-weight:800}
+  .hero .titleband .sub{color:#b8b4d4;font-size:15px}
+  .legend{font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .hero .legend{color:#b8b4d4}
+
+  .vid{background:#000;border-radius:12px;overflow:hidden}
+  footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .notes{display:none}
+
+  /* ===== present mode ===== */
+  body.present nav.top, body.present footer{display:none}
+  body.present section.slide{display:none;min-height:100vh;padding:56px 0 70px;border:0}
+  body.present section.slide.active{display:flex;align-items:center}
+  body.present section.slide>.wrap{width:100%}
+  body.present details.more{display:none}
+  body.present.showmore details.more{display:block}
+  #hud{display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;height:4px;background:var(--line)}
+  #hud i{display:block;height:100%;background:var(--pink);transition:width .3s}
+  #hudtxt{display:none;position:fixed;bottom:12px;right:18px;z-index:30;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+  body.present #hud, body.present #hudtxt{display:block}
+  body.present section.hero.active ~ #hudtxt{color:#fff}
+
+  /* ===== notes window ===== */
+  body.notesview > *:not(#notesapp){display:none!important}
+  #notesapp{display:none}
+  body.notesview #notesapp{display:block;padding:24px 30px;max-width:900px;margin:0 auto}
+  #notesapp .clock{display:flex;gap:24px;align-items:baseline;margin-bottom:16px}
+  #notesapp .clock .t{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums}
+  #notesapp .clock .p{font-size:15px;color:var(--muted)}
+  #notesapp .clock .late{color:var(--red)}
+  #notesapp h2{font-size:28px;margin:6px 0 14px}
+  #notesapp .nb{font-size:20px;line-height:1.5}
+  #notesapp .nb li{margin:6px 0}
+  #notesapp .next{margin-top:24px;color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+  #notesapp button{font:600 14px Inter;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;margin-right:6px}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#s1"><i></i>End-of-shift check</a>
+  <a class="l" href="#s2">Discovery</a>
+  <a class="l" href="#s5">The product</a>
+  <a class="l" href="#s6">Demo</a>
+  <a class="l" href="#s8">Production</a>
+  <a class="l" href="#s10">Adoption</a>
+  <a class="l" href="#s11">How I work</a>
+  <button class="presentbtn" onclick="Deck.start()" title="Keyboard: P">Present ▸</button>
+</div></nav>
+
+<!-- ============ PART 1: FINDING THE PROBLEM ============ -->
+
+<section class="slide hero" id="s1" data-title="Opening story" data-min="0.75">
+<div class="wrap">
+  <p class="eyebrow">A story from a Prague hotel</p>
+  <h1>A guest kept extending his stay. <span style="color:#ff9ab6">The deposit never moved.</span></h1>
+  <p class="lead">The deposit taken at check-in was never raised with the extensions. The stay ended unpaid. Police were involved, without result. Nobody made one big mistake: the gap grew a little with every extension, across shifts, and nobody owned it.</p>
+  <p class="lead" style="color:#fff;font-weight:600">So who should have caught it, and when?</p>
+  <details class="more"><summary>The original words and where they come from</summary><div class="body">
+    <blockquote>„host prodlužoval několikrát a záloha nebyla s prodloužením navyšována"<cite>"The guest extended several times and the deposit wasn't raised with the extensions." Ex-receptionist, large Prague hotel group, 2016–18. Anonymous; she agreed to be quoted for this case study.</cite></blockquote>
+    <p class="small" style="margin-top:12px;color:#b8b4d4">It's one first-hand story, not a statistic. It's here because it shows the pattern the rest of this page is about: a small gap that builds up across several shifts and that nobody owns.</p>
+  </div></details>
+  <div class="titleband">
+    <div>
+      <div class="name">End-of-shift check</div>
+      <div class="sub">A private "fix before you go" list for the person leaving the front desk.</div>
+    </div>
+    <div class="sub">Zuzana · Product Builder take-home · December 2026</div>
+  </div>
+</div>
+<div class="notes">
+  <li>Tell the story slowly. It's real, it cost real money, and nobody did anything dramatically wrong.</li>
+  <li>Pause on the question: who should have caught it?</li>
+  <li>"I'll show you how I got to this story, what I built, and how I'd make it real."</li>
+</div>
+</section>
+
+<section class="slide" id="s2" data-title="Starting from zero" data-min="1.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">1</span>Finding the problem</p>
+  <h2>I had no hospitality background, so I let the evidence pick the problem.</h2>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card"><div class="k">Buyers</div><h3>Managers and owners</h3><p class="small muted">Verified reviews of Mews (Hotel Tech Report and others): what the people who pay ask for.</p></div>
+    <div class="card"><div class="k">Staff</div><h3>The people at the desk</h3><p class="small muted">The Mews ideas forum, Mews Community threads, r/askhotels and similar, plus 4 ex-hotel contacts.</p></div>
+    <div class="card"><div class="k">Guests</div><h3>What guests notice</h3><p class="small muted">Reviews and published studies. Secondary sources only.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><div class="k">Who did what</div>
+      <p style="margin:0"><b>The AI</b> searched, gathered 117 snippets and suggested first-pass codes. <b>I</b> wrote the codebook, hand-coded a sample, and made the calls on what counts.</p></div>
+    <div class="card"><div class="k">Rules I set myself</div>
+      <p style="margin:0">Public data only, within each site's rules. I listened rather than posted, because r/askhotels bans market research. Reddit was blocked for my AI tools, so I <b>collected 8 threads by hand</b> instead of working around the block.</p></div>
+  </div>
+  <details class="more"><summary>Research ethics in detail</summary><div class="body">
+    <ul>
+      <li><b>No scraping against a site's terms.</b> I collected by hand or through official sources.</li>
+      <li><b>Anonymised.</b> No usernames, no hotel names. Reddit rows in my sheet keep only role and flair.</li>
+      <li><b>Why I didn't post questions:</b> a vendor-style question on r/askhotels (23 Nov 2026) was downvoted, and its top reply mocked an "AI app that has invented a problem". Hotel staff are tired of being researched by people selling AI.</li>
+      <li><b>Informed contacts.</b> Everyone I quote knows it's for a job-application case study and agreed to an anonymous quote.</li>
+      <li><b>Quotes are checked word for word</b> against their source before they appear here.</li>
+    </ul>
+  </div></details>
+  <details class="more"><summary>How far I trust the AI's coding</summary><div class="body">
+    <p>I hand-coded 14 of the 117 snippets. In <b>13 of 14</b>, at least one of my codes matched one of the AI's. The one mismatch: a buyer review saying it "feels like adding extra steps just for the sake of adding them". The AI coded it as repeated manual work; I coded it as learning and change, because the complaint is about a process change, not repetition.</p>
+    <p class="muted">14 rows is a small sample. It's the same loop I'd use for an AI feature in production: a human-labelled sample, measure, then scale. Growing that sample is the first thing I'd do with more time.</p>
+  </div></details>
+</div>
+<div class="notes">
+  <li>No hotel background, so assumptions are dangerous. Evidence first.</li>
+  <li>Three layers: buyer, staff, guest. Staff is where the pain is, buyer is who pays.</li>
+  <li>Division of labour: AI collects and suggests, I decide.</li>
+  <li>Reddit blocked for AI: I copied 8 threads by hand. No workarounds.</li>
+</div>
+</section>
+
+<section class="slide" id="s3" data-title="What the evidence said" data-min="2">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">1</span>Finding the problem</p>
+  <h2>The pain clusters where information <span class="hl">changes hands</span>.</h2>
+  <div class="split" style="margin-top:24px">
+    <div>
+      <div class="bars">
+        <div class="bar hot"><span>Handoffs between departments</span><span class="t"><i style="width:100%"></i></span><b>26</b></div>
+        <div class="bar"><span>Repeated manual work</span><span class="t"><i style="width:77%"></i></span><b>20</b></div>
+        <div class="bar hot"><span>Room readiness</span><span class="t"><i style="width:69%"></i></span><b>18</b></div>
+        <div class="bar"><span>Billing and payments</span><span class="t"><i style="width:58%"></i></span><b>15</b></div>
+        <div class="bar hot"><span>Handoffs between shifts</span><span class="t"><i style="width:54%"></i></span><b>14</b></div>
+        <div class="bar"><span>Reporting gaps</span><span class="t"><i style="width:42%"></i></span><b>11</b></div>
+        <div class="bar"><span>Workarounds outside the PMS</span><span class="t"><i style="width:42%"></i></span><b>11</b></div>
+      </div>
+      <p class="small muted" style="margin-top:12px">Snippets per theme, out of 117. These are the AI's first-pass codes and still provisional; one snippet can have several themes.</p>
+    </div>
+    <div>
+      <blockquote>"it's a tossup between having to untangle and fix mistakes the day shift made and …"<cite>Front desk / night audit since 2007, r/askhotels, Nov 2026</cite></blockquote>
+      <div class="card" style="margin-top:16px">
+        <div class="k">Why Mews, why now</div>
+        <p style="margin:0 0 8px"><b>Mews removed the night audit.</b> The day rolls over automatically at midnight. That's a good thing, but the human check that used to catch the day shift's mistakes now has no owner.</p>
+        <p class="small muted" style="margin:0">On the Mews Community, hoteliers ask each other what daily auditing they do in Mews.</p>
+      </div>
+    </div>
+  </div>
+  <details class="more"><summary>More context: AI, turnover, and what's weak in this data</summary><div class="body">
+    <table>
+      <tr><th>Signal</th><th>Source</th><th>Caveat</th></tr>
+      <tr><td>84% say AI improved their own work; 15% say it improved frontline work</td><td>AHLA &amp; Actabl, Nov 2026</td><td>Respondents aren't frontline staff. That's the gap.</td></tr>
+      <tr><td>The outcome hoteliers most want from AI: their existing systems working together better</td><td>Mews Hotelier Survey 2026</td><td>Mews's own survey</td></tr>
+      <tr><td>70–80% annual staff turnover in US hotels and restaurants</td><td>Hospitality Net, 2025</td><td>US figure. Constant new staff make handover mistakes more likely</td></tr>
+      <tr><td>"in your shift report give details so morning crew can fix it"</td><td>Night auditor, r/askhotels</td><td>Shows the current channel: a free-text report</td></tr>
+    </table>
+    <p style="margin-top:12px"><b>What's weak:</b> Reddit over-represents venting and US hotels, and some threads are years old. Mews forum votes favour older ideas. Buyer reviews over-represent managers. My hand-coded sample is small. My four contacts were mostly 10+ years out of hotels and none used Mews.</p>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Top themes are all about handoffs: between departments and between shifts.</li>
+  <li>Read the night-auditor quote.</li>
+  <li>Key insight: Mews removed the night audit. A good change, but the check now has no owner.</li>
+  <li>Be honest: these are AI first-pass counts, provisional.</li>
+</div>
+</section>
+
+<section class="slide" id="s4" data-title="Three candidates, one choice" data-min="2.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">1</span>Finding the problem</p>
+  <h2>Three ideas came out of the data. I built one.</h2>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card pink">
+      <div class="k" style="color:var(--pink-ink)">#1 · Chosen</div>
+      <h3>End-of-shift check</h3>
+      <p class="small">A private list before you leave: missing card, stay not covered, notes that contradict the booking.</p>
+      <p class="small"><b>Evidence:</b> night shift "fixing the day shift's mistakes"; the R1 story.<br><b>AI role:</b> reads free-text notes against the data.<br><b>Main risk:</b> false alarms, blame culture.</p>
+    </div>
+    <div class="card">
+      <div class="k">#2</div>
+      <h3>Similar-name guard</h3>
+      <p class="small">A warning at check-in: "2 in-house guests with a similar name".</p>
+      <p class="small"><b>Evidence:</b> very specific stories (two John Whites).<br><b>AI role:</b> thin. This is string matching.<br><b>Verdict:</b> a real papercut, but a small one.</p>
+    </div>
+    <div class="card">
+      <div class="k">#3</div>
+      <h3>"Probably gone" board</h3>
+      <p class="small">Due-out rooms ranked by how likely they're already empty.</p>
+      <p class="small"><b>Evidence:</b> the strongest (94 votes on the Mews forum).<br><b>AI role:</b> high in theory, weak signals in practice.<br><b>Verdict:</b> feels like surveillance; a wrong guess sends housekeeping into an occupied room.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="k">Who's already here (public sources, checked 27 Nov)</div>
+    <p style="margin:0">Shift handover notes and room-status sync already exist: <b>Flexkeeping</b> (part of Mews), <b>HelloShift</b> (AI handoff reports). <b>Smart Tasks</b> (Mews, open beta) suggests what to <i>prepare</i> for a guest. <span class="hl">Nobody checks the shift's own work before it's handed over.</span> So #1 isn't a handover tool: it produces <i>what</i> needs fixing, which can then feed any logbook or handover.</p>
+  </div>
+  <details class="more"><summary>The full comparison</summary><div class="body">
+    <table>
+      <tr><th></th><th>#1 End-of-shift check</th><th>#2 Similar-name guard</th><th>#3 "Probably gone" board</th></tr>
+      <tr><td><b>Mews angle</b></td><td>Very strong: the night audit is gone, so the check has no owner</td><td>Tension: users ask for <i>more</i> profile merging; Reddit shows the cost of a <i>wrong</i> merge</td><td>Good: the 94-vote check-out alert; no software-only departure detection exists</td></tr>
+      <tr><td><b>Overlap</b></td><td>Low. The nearest public feature is the Smart Tasks digest, which looks forward, not back</td><td>None in the API (tested)</td><td>High: Flexkeeping, online check-out, automations</td></tr>
+      <tr><td><b>Demo</b></td><td>Easy on the Mews Connector API</td><td>Done via the API (below)</td><td>Hard: departure signals must be faked</td></tr>
+      <tr><td><b>Effort</b></td><td>M</td><td>S</td><td>M–L</td></tr>
+    </table>
+  </div></details>
+  <details class="more"><summary>I tested #2 before rejecting it</summary><div class="body">
+    <p>In the shared Mews demo (fake data, tagged ZZ-TEST), I created Anna Peterson and Ana Peterseen, then two guests both called John White, one second apart. All were accepted with no warning. A guest with an existing email <i>was</i> rejected. <b>Mews checks duplicate emails, not similar names.</b> So the gap is real, but the solution is string matching, not AI. It makes a good "I checked whether it exists" story rather than the main build.</p>
+  </div></details>
+  <details class="more"><summary>#1 vs Smart Tasks</summary><div class="body">
+    <p>Both put a review list in front of staff. <b>Smart Tasks looks forward:</b> what to prepare for a guest (preferences, requests). <b>The end-of-shift check looks back:</b> what's wrong or inconsistent in this shift's work. Its items could appear in the same Smart Task Overview instead of on a new screen. That gives staff less screen time, not another tool.</p>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Three ideas, each from the data. Keep the rejected ones: they show judgement.</li>
+  <li>#3 had the strongest evidence, but it's surveillance-like and a false positive is the worst failure.</li>
+  <li>#2: I tested the API: two John Whites, no warning. Real, but not an AI problem.</li>
+  <li>Market check: handover is taken. Checking the shift's own work isn't.</li>
+</div>
+</section>
+
+<!-- ============ PART 2: WHAT I BUILT ============ -->
+
+<section class="slide" id="s5" data-title="The product in one picture" data-min="1.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <h2>Before you go home, one button shows what to fix.</h2>
+  <div class="split" style="margin-top:26px">
+    <div>
+      <div class="flow">
+        <div class="st"><h3>Run check</h3><p class="small muted" style="margin:0">At the end of the shift, from Mews data.</p></div>
+        <div class="st"><h3>6 rules + AI</h3><p class="small muted" style="margin:0">Rules find structured mistakes. AI reads notes against the data.</p></div>
+        <div class="st"><h3>Private list</h3><p class="small muted" style="margin:0">"Fix before you go", then "Also check". Nothing is cut off.</p></div>
+        <div class="st"><h3>Fixed / OK here / Wrong</h3><p class="small muted" style="margin:0">Every click is measured, per rule.</p></div>
+      </div>
+      <h3 style="margin-top:28px">Four principles</h3>
+      <ul class="clean">
+        <li><b>Private.</b> The list goes to the person on shift. It never names a colleague; it says only "you, this shift", "before your shift", "booking channel" or "an integration".</li>
+        <li><b>Nothing hidden.</b> Grouped by severity, with no top-5 cap. Noise is controlled by accuracy, not by cutting the list.</li>
+        <li><b>Every item explains itself:</b> what's wrong, what to do, and which rule flagged it.</li>
+        <li><b>Less screen time.</b> It belongs inside Mews, not in another tool.</li>
+      </ul>
+    </div>
+    <figure><img class="shot" src="img/list-rules.jpg" alt="The prototype's list: three high-severity items under 'Fix before you go'"><figcaption>The prototype on the test set: 26 reservations, 6 to look at, 20 need nothing.</figcaption></figure>
+  </div>
+  <details class="more"><summary>The 6 rules and the AI check</summary><div class="body">
+    <table>
+      <tr><th>Check</th><th>Flags when</th><th>Severity</th><th>Example item</th></tr>
+      <tr><td>No card</td><td>In house or arriving within 24 h, no active card, unpaid charges, no company or agency to bill</td><td>High</td><td>No payment card and 120.00 unpaid</td></tr>
+      <tr><td>Stay not covered</td><td>In house; stay value so far &gt; charged payments + pre-authorisations</td><td>High</td><td>Stay so far 480.00, secured 240.00: 240.00 not covered</td></tr>
+      <tr><td>Due out, still in house</td><td>Departure time passed, still checked in</td><td>High</td><td>Was due out at 10:00, still checked in</td></tr>
+      <tr><td>Registration</td><td>Checked in without the fields this property requires</td><td>Medium</td><td>Checked in without nationality and ID document</td></tr>
+      <tr><td>Zero-price night</td><td>A room night at 0.00 and no note</td><td>Medium</td><td>Room night at 0.00 with no note explaining why</td></tr>
+      <tr><td>Arrival, no note</td><td>Arrival time passed, not checked in, no note</td><td>Medium</td><td>Leave a note for nights: late arrival, or no-show?</td></tr>
+      <tr><td><b>AI: note vs data</b></td><td>A note states a fact the data doesn't reflect</td><td>High / Medium</td><td>Note says prepaid by bank transfer; the system shows 0.00 paid</td></tr>
+    </table>
+  </div></details>
+</div>
+<div class="notes">
+  <li>One button, a private list, three buttons on each item.</li>
+  <li>Six rules for structured mistakes; AI only where rules can't go: free-text notes.</li>
+  <li>Principles came from the research: no time (R3), unfairness of blame (R2), AI fatigue (Reddit owners).</li>
+  <li>"Let me show you."</li>
+</div>
+</section>
+
+<section class="slide" id="s6" data-title="Live demo" data-min="6.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <h2>Live demo</h2>
+  <div class="split" style="margin-top:22px">
+    <div>
+      <ol class="steps">
+        <li><b>Test set, rules only.</b> 26 reservations from one evening shift, each with its expected answer written before the code. <span class="w">#5024 is the opening story: 240.00 not covered.</span></li>
+        <li><b>Turn on the AI check.</b> Notes that contradict the reservation, e.g. "moved to 214" while the reservation still says 210. <span class="w">Opus vs Haiku, and the cost of each.</span></li>
+        <li><b>Fixed / OK here / Wrong.</b> "Fixed" never hides an item: if the problem is still in the data, the item says so.</li>
+        <li><b>Switch to Mews, live.</b> Read-only, only our own ZZ-TEST reservations in the shared demo. The AI catches "paid in full by bank transfer" when nothing was paid.</li>
+        <li><b>The guest pays at the desk.</b> One fake payment is written to Mews; run the check again and the item is gone. <span class="w">Reservation #173183</span></li>
+      </ol>
+      <p class="small muted" style="margin-top:14px">Everything shown is fake data: <code>example.com</code> emails, guests tagged ZZ-TEST.</p>
+    </div>
+    <figure><img class="shot" src="img/live-ai.jpg" alt="Live mode on the Mews demo: no card items and an AI-detected contradiction"><figcaption>Live from the Mews demo: the AI flags a note saying "prepaid" on a reservation with nothing paid ($0.018 for the run).</figcaption></figure>
+  </div>
+  <details class="more" id="videos"><summary>Backup recordings (if the live demo fails)</summary><div class="body">
+    <div class="grid g2">
+      <div><h3>1 · Test set, AI check, feedback buttons</h3>
+        <div class="vid"><video controls preload="none" poster="video/demo1.jpg" src="video/demo1.mp4"></video></div>
+        <p class="small muted" style="margin-top:6px">1:16 · <a href="https://youtu.be/5Lg-MdVnzww" target="_blank" rel="noopener">also on YouTube</a></p></div>
+      <div><h3>2 · Live Mews demo: the guest pays, the item is gone</h3>
+        <div class="vid"><video controls preload="none" poster="video/demo2.jpg" src="video/demo2.mp4"></video></div>
+        <p class="small muted" style="margin-top:6px">0:59 · <a href="https://youtu.be/3TSU-Ra7jqI" target="_blank" rel="noopener">also on YouTube</a></p></div>
+    </div>
+  </div></details>
+  <details class="more"><summary>What the person on shift sees after pressing "Fixed"</summary><div class="body">
+    <figure><img class="shot" src="img/list-feedback.jpg" alt="An item marked fixed that is still in the data shows a warning" style="max-width:560px"><figcaption>"You marked this as fixed, but the problem is still in the data. Was the change saved?" "Fixed" is checked against the data, not just taken on trust.</figcaption></figure>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Switch to the prototype tab: <code>make web</code> → http://127.0.0.1:8000</li>
+  <li>1 · Test data, AI off → Run → point at #5024 (the opening story).</li>
+  <li>2 · Tick AI (Opus) → Run → the 214 vs 210 item.</li>
+  <li>3 · Press Fixed on James Cole (#5011) → Run again → "still in the data".</li>
+  <li>4 · Switch to "Mews demo, live" → Run → the prepaid note caught by AI.</li>
+  <li>5 · Terminal: <code>python3 scripts/demo_add_payment.py 173183 --yes</code> → Run → gone.</li>
+  <li>If anything fails: open "Backup recordings" on this slide.</li>
+</div>
+</section>
+
+<section class="slide" id="s7" data-title="Key decisions and trade-offs" data-min="2">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <h2>The decisions that shaped it, and what each one cost.</h2>
+  <div class="decision" style="margin-top:22px">
+    <div class="h">Decision</div><div class="h">What I gave up</div><div class="h">Why</div>
+    <div class="d">Rules first, AI only for notes</div><div>A more impressive "AI does everything" story</div><div>Rules are free, testable and explainable. The opening story needs no AI. AI does the one thing rules can't: read free text.</div>
+    <div class="d">Private list, no names</div><div>The "who makes the most mistakes" report managers will ask for</div><div>Named error lists get gamed and hide errors. The goal is errors <b>fixed</b> before handover, not errors <b>counted</b>.</div>
+    <div class="d">Nothing hidden: no top-5 cap</div><div>A short, tidy list</div><div>A cap silently drops urgent items. Noise is handled by accuracy and the per-rule dismissal rate.</div>
+    <div class="d">"No card" only with unpaid charges and no company</div><div>Catching every missing card</div><div>In the Mews demo, a plain "no card" rule would flag almost every reservation. Too many alerts and the list gets ignored.</div>
+    <div class="d">Read-only; no tasks written back to Mews</div><div>Items appearing in Mews tasks</div><div>Tasks are visible to colleagues, which clashes with privacy. And the demo is a shared sandbox.</div>
+    <div class="d" style="border:0">Opus by default, Haiku as the candidate</div><div style="border:0">About 30× the cost</div><div style="border:0">0 false alarms vs 1 in 9 fine notes, on a tiny set. Decide on a bigger, real set, by false-alarm rate.</div>
+  </div>
+  <details class="more"><summary>"But managers will want names." Why I still wouldn't show them</summary><div class="body">
+    <ul>
+      <li><b>Edmondson (1996), hospital nursing units:</b> the best-led units <i>reported more</i> errors, not because they made more but because people felt safe to report them. Reported errors measure fear as much as competence. <a href="https://journals.sagepub.com/doi/10.1177/0021886396321001" target="_blank" rel="noopener">Source</a>. Small study; I present it as a mechanism, not an effect size.</li>
+      <li><b>van Dyck, Frese et al. (2005):</b> error-management culture (talking about errors and fixing them quickly) went with better firm performance. <a href="https://doi.org/10.1037/0021-9010.90.6.1228" target="_blank" rel="noopener">Source</a></li>
+      <li><b>Aviation:</b> NASA's safety reporting system is confidential and non-punitive, and the industry learns from anonymous trends.</li>
+      <li><b>First-hand:</b> a housekeeper split a room with a colleague; the colleague's bathroom failed a spot check and <i>both</i> were penalised. Shared work makes blame unfair, and handovers are shared work.</li>
+    </ul>
+    <p><b>What managers get instead:</b> error types, causes, channels, timing, and the fixed-before-handover rate, all anonymous, over weeks, with a minimum group size (in a small hotel, one person on nights is identifiable).</p>
+    <p><b>The weak spot I'm not hiding:</b> the buyer is the manager, not the clerk. I'd test it directly: "Would you pay for trends without names?"</p>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Every decision has a cost; say the cost out loud.</li>
+  <li>Spend the most time on "no names". Expect pushback; Edmondson is the answer.</li>
+  <li>The top-5 cap was my catch: I'll come back to it in the AI section.</li>
+</div>
+</section>
+
+<!-- ============ PART 3: MAKING IT REAL ============ -->
+
+<section class="slide" id="s8" data-title="Architecture" data-min="1.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <h2>Small on purpose: one core, two front ends, every run measured.</h2>
+  <div class="split" style="margin-top:22px">
+    <div class="arch">
+      <div class="row g2 grid">
+        <div class="box src"><b>Test set</b>26 invented reservations in Mews API shapes, with expected answers</div>
+        <div class="box src"><b>Mews demo, live</b>Connector API, read-only, our ZZ-TEST data only <code>live.py</code></div>
+      </div>
+      <div class="down">↓</div>
+      <div class="box"><b>Snapshot</b>One shift's data, indexed. The checks never know where it came from. <code>snapshot.py</code></div>
+      <div class="down">↓</div>
+      <div class="row g2 grid">
+        <div class="box"><b>6 rules</b>Each returns an item or nothing <code>rules.py</code></div>
+        <div class="box ai"><b>AI check (Claude)</b>Only reservations with notes; one call each; fixed JSON answer <code>ai_check.py</code></div>
+      </div>
+      <div class="down">↓</div>
+      <div class="box"><b>Rank, group, hide dismissed</b>Same data → same list, always <code>check.py</code></div>
+      <div class="down">↓</div>
+      <div class="row g2 grid">
+        <div class="box"><b>Web page</b>Fixed / OK here / Wrong <code>web.py</code></div>
+        <div class="box met"><b>Metrics (SQLite)</b>Runs, cost, failures, fixes, dismissals. No names <code>metrics.py</code></div>
+      </div>
+    </div>
+    <div>
+      <h3>Why it's built this way</h3>
+      <ul class="clean small">
+        <li><b>Python, almost no dependencies.</b> Rules run free and offline on any laptop; only the AI check needs the SDK.</li>
+        <li><b>A snapshot layer.</b> The test set and live Mews go through the same code, so tests on the test set say something about live mode.</li>
+        <li><b>One AI call per reservation with notes.</b> Cost grows with notes, not hotel size. One failed call can't sink the list, and the list says which notes weren't checked.</li>
+        <li><b>Fixed JSON answer.</b> No guessing when reading the reply; an empty list means "nothing wrong".</li>
+        <li><b>The model sees readable facts, not IDs</b>, and every charge on its own line. A summed total once hid a 0.00 night.</li>
+        <li><b>SQLite</b> because it needs no setup. In production these become events in Mews's own monitoring.</li>
+      </ul>
+    </div>
+  </div>
+  <details class="more"><summary>Code: rule 6, "stay not covered" (the opening story)</summary><div class="body">
+<pre><span class="c"># shiftcheck/rules.py</span>
+def stay_not_covered(snap, res):
+    <span class="c">"""The stay has cost more so far than the hotel holds: typically extended, deposit never raised.
+    Needs no extension history (the API has none): it compares what is used with what is secured."""</span>
+    if res["State"] != "Started" or res.get("PartnerCompanyId") or res.get("TravelAgencyId"):
+        return None
+    if no_card(snap, res):          <span class="c"># one problem, one item</span>
+        return None
+    value, secured = snap.stay_value_so_far(res), snap.secured_total(res)
+    if value &lt;= secured:
+        return None
+    return _item(snap, res, "stay_not_covered", "high",
+                 problem=f"Stay so far {value:.2f}, secured {secured:.2f}: {value - secured:.2f} not covered.",
+                 action="Raise the pre-authorisation or take a payment before nights takes over.",
+                 rule="Stay value so far &gt; payments + pre-authorisations")</pre>
+  </div></details>
+  <details class="more"><summary>Code: the AI check's instructions</summary><div class="body">
+<pre><span class="c"># shiftcheck/ai_check.py (system prompt, abridged)</span>
+Find notes that state a fact, an agreement or a completed change that the structured data does NOT reflect.
+Do NOT report:
+- anything the data has no field for;
+- notes that agree with the data. Read carefully what the note actually says, including negations;
+- missing information in general. Only contradictions between a note and the data.
+When unsure, report nothing: a false alarm costs the receptionist time.
+Never blame a person. If the note came from the booking channel import, say the import is the likely source.</pre>
+    <p class="small muted">The answer must match a fixed schema: note quote, data field, problem, action, severity. The prompt contains no examples from the test set (see the AI section for why).</p>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Walk the diagram top to bottom in 30 seconds.</li>
+  <li>Pick two reasons to say out loud: the snapshot layer, and one AI call per reservation with notes.</li>
+  <li>If asked "why Python?": almost no dependencies, readable, runs anywhere. In Mews it would follow Mews's stack.</li>
+</div>
+</section>
+
+<section class="slide" id="s9" data-title="Ready for production?" data-min="2">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <h2>How I know it works, how I'd know it's healthy, and what breaks first.</h2>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card">
+      <div class="k">Tests</div>
+      <div class="big">36</div><p class="small muted">automated tests, all passing</p>
+      <ul class="small">
+        <li>Rules against the labelled test set, including look-alikes that must stay quiet</li>
+        <li>Expected answers written <b>before</b> the code</li>
+        <li>Rules broken on purpose to prove the tests catch it</li>
+        <li>Live mode without the network, hiding, metrics, and a privacy check</li>
+        <li>Plus a scoring script for the AI, versioned per test set</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">Healthy in production?</div>
+      <p class="small"><b>Recorded on every run today:</b> items per check, AI cost, response time, failed calls, items fixed during the shift, and dismissals per rule.</p>
+      <p class="small"><b>Alerts I'd add</b> <span class="tag me">my design</span></p>
+      <ul class="small">
+        <li>AI failed calls &gt; 5%</li>
+        <li>Cost per hotel per day over budget</li>
+        <li>Items per shift jump for one hotel</li>
+        <li>A rule dismissed &gt; 30%: it's noise</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">What breaks at 1,000 hotels</div>
+      <ul class="small">
+        <li><b>AI cost and call volume</b> first: ~45,000 calls a day. <b>~$10/day on Haiku vs ~$270/day on Opus.</b> <span class="tag as">assumption</span></li>
+        <li><b>Rule noise on real data.</b> On the demo, rule 6 would flag 29 of 31 stays. Each rule needs checking on real hotel data before it's switched on.</li>
+        <li><b>Loading data per hotel.</b> Live mode reads 4 reservations today; the Mews API has rate limits.</li>
+        <li><b>The SQLite file</b> → Mews's own monitoring.</li>
+        <li><b>Property differences</b> → settings per hotel (required fields, rates to skip).</li>
+      </ul>
+    </div>
+  </div>
+  <details class="more"><summary>How the cost estimate is built</summary><div class="body">
+    <p>1,000 hotels × ~15 reservations with notes × 3 shifts ≈ <b>45,000 AI calls a day</b>. Measured cost per call on the test set: Opus ~$0.006, Haiku ~$0.0002. That gives <b>~$270/day vs ~$10/day</b>.</p>
+    <p><span class="tag as">assumption</span> "15 reservations with notes per hotel per shift" is my guess; the first thing to measure in a pilot. Only reservations <i>with notes</i> go to the AI, so cost follows notes, not hotel size.</p>
+  </div></details>
+  <details class="more"><summary>What live mode taught me that the docs didn't</summary><div class="body">
+    <ul>
+      <li><b>Payments are negative on the bill.</b> The rule assumed positive amounts; a live read-only call showed −10,000.00. Fixed, and the tests now fail if the sign breaks.</li>
+      <li><b>Pre-authorisations:</b> the demo returned none, so their shape and whether they carry a reservation ID are <b>still unverified</b>.</li>
+      <li><b>"Last changed by"</b> through the API shows the integration, not a person.</li>
+    </ul>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Tests: 36, answers written first, rules broken on purpose.</li>
+  <li>Health: already recorded per run. Alerts are my proposal.</li>
+  <li>What breaks first: AI cost and model choice. Then rule noise on real data. Say "29 of 31".</li>
+  <li>"I don't know yet" about pre-auths, and how I'd find out.</li>
+</div>
+</section>
+
+<section class="slide" id="s10" data-title="Adoption and measurement" data-min="2.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <h2>Measure what gets fixed, not what gets flagged.</h2>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card pink">
+      <div class="k" style="color:var(--pink-ink)">North star <span class="tag me">my proposal</span></div>
+      <h3 style="font-size:22px">% of high-severity items fixed before the shift ends</h3>
+      <p class="small muted" style="margin:0">Already measurable without a click: an item in the shift's first run that's gone by its last run.</p>
+      <div class="k" style="margin-top:16px">Guardrails</div>
+      <ul class="small" style="margin:0">
+        <li>Dismissal rate per rule under 30% (otherwise the rule is noise)</li>
+        <li>Items per shift stay small enough to act on</li>
+        <li>Runs per shift: do people keep using it?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">Pilot <span class="tag me">my proposal</span></div>
+      <ol class="small" style="margin:6px 0 0;padding-left:18px">
+        <li><b>Silent baseline, 2 weeks.</b> The check runs and records what it <i>would</i> flag, showing nothing. That gives the baseline error volume and the false-alarm rate, checked with the hotel.</li>
+        <li><b>Visible, 4 weeks</b> in 3–5 hotels with several front-desk shifts that don't overlap (small hotels sort things out verbally).</li>
+        <li><b>Weekly iteration:</b> "Wrong" and "OK here" per rule → tune the rule, turn it off, or make it a property setting.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><div class="k">Adoption</div><p class="small" style="margin:0">Show the items where staff already look, e.g. the Smart Task Overview, not a new screen. Prompt at shift end. Unfixed items flow into the handover.</p></div>
+    <div class="card"><div class="k">Business case <span class="tag as">assumptions</span></div><p class="small" style="margin:0">Per hotel per year: <b>uncovered stays caught × amount at risk</b> + <b>night-shift minutes saved × hourly cost</b>. All four inputs come from the pilot, not from me guessing them now.</p></div>
+    <div class="card"><div class="k">The tension</div><p class="small" style="margin:0">The person who benefits (the clerk) isn't the buyer (the manager). Managers get anonymous trends by error type and channel. Test it: "Would you pay for trends without names?"</p></div>
+  </div>
+  <details class="more"><summary>How I'd validate before building more</summary><div class="body">
+    <ul>
+      <li><b>Real notes from a hotel</b> (asked a contact, waiting): a second, realistic test set. Choose Opus vs Haiku by false-alarm rate on it.</li>
+      <li><b>5 interviews with current night staff</b> in hotels with several shifts: "What did you fix from the last shift, and how did you find it?" My first round was mostly people 10+ years out of hotels.</li>
+      <li><b>Rule 6 on real data:</b> how often are pre-authorisations linked to the reservation? If they're not, the rule can only match by guest.</li>
+      <li><b>Read the Mews Community daily-audit thread in full</b> for what hotels already check by hand.</li>
+    </ul>
+  </div></details>
+</div>
+<div class="notes">
+  <li>North star: fixed before the shift ends. Flagged doesn't matter; fixed does.</li>
+  <li>Silent mode first: baseline plus false alarms, with no risk to staff.</li>
+  <li>Business case: a formula, not a made-up number. The pilot fills it in.</li>
+  <li>Name the buyer tension before they do.</li>
+</div>
+</section>
+
+<!-- ============ PART 4: HOW I WORK ============ -->
+
+<section class="slide" id="s11" data-title="Building with AI" data-min="2">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">4</span>How I work</p>
+  <h2>AI made me fast. It was also wrong, and catching it was my job.</h2>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card"><div class="big">117</div><p class="small muted" style="margin:6px 0 0">snippets gathered and first-pass coded by AI, then checked by me</p></div>
+    <div class="card"><div class="big">~1.5</div><p class="small muted" style="margin:6px 0 0">days of building with Claude Code in the terminal (1–2 Dec), 23 commits</p></div>
+    <div class="card"><div class="big">36</div><p class="small muted" style="margin:6px 0 0">tests, with expected answers committed before the code</p></div>
+    <div class="card"><div class="big">12</div><p class="small muted" style="margin:6px 0 0">AI mistakes logged as they happened, with what I changed</p></div>
+  </div>
+  <h3 style="margin-top:28px">Three I caught</h3>
+  <div class="grid g3">
+    <div class="card"><div class="k">A safe-looking fix that was dangerous</div><p class="small" style="margin:0">The AI built a "show at most 5 items" cap from my own early risk list, without questioning it. With 6 urgent problems, one would have silently disappeared. <b>I removed the cap:</b> group by severity, hide nothing.</p></div>
+    <div class="card"><div class="k">A guess baked into test data</div><p class="small" style="margin:0">Rule 6 assumed payments are positive. The docs didn't say; the AI didn't flag it. <b>I asked for one live read-only call:</b> payments are negative in Mews. Every paid stay would have looked uncovered.</p></div>
+    <div class="card"><div class="k">Scope, in both directions</div><p class="small" style="margin:0">Told to "push back on anything too big", the AI cut the MVP to 2 rules on fake data only, too small to show the Mews API. Earlier it had proposed a broad "command bar". <b>Scope stayed my call.</b></p></div>
+  </div>
+  <details class="more"><summary>The full AI failure log (12 entries)</summary><div class="body">
+    <table>
+      <tr><th>#</th><th>What the AI did</th><th>How it was caught</th><th>What changed</th></tr>
+      <tr><td>1</td><td>Proposed hotel visits and photographing front desks</td><td>My judgement: overkill</td><td>Desk research only</td></tr>
+      <tr><td>2</td><td>Proposed a broad "command bar" over many problems</td><td>Me: too big, no single problem</td><td>Three small, scoped ideas</td></tr>
+      <tr><td>3</td><td>Proposed merging ideas #1 and #2</td><td>Me</td><td>Kept separate: merging hides the trade-off</td></tr>
+      <tr><td>4</td><td>Search surfaced an outdated Mews doc page</td><td>AI flagged it (weaker example)</td><td>Used the official partner form</td></tr>
+      <tr><td>5</td><td>Shortened a quote</td><td>AI self-correction (weaker)</td><td>Every quote checked word for word</td></tr>
+      <tr><td>6</td><td>Cut the MVP to 2 rules on fake data only</td><td>Me: "is this under-ambitious?"</td><td>More rules from real data + live read</td></tr>
+      <tr><td>7</td><td>Wrote code and demo writes without suggesting version control</td><td>Me: "did we forget to commit?"</td><td>Git set up; private notes kept out of it</td></tr>
+      <tr><td>8</td><td>First AI prompt used examples copied from the test set</td><td>AI caught it before the first run (weaker)</td><td>Prompt rewritten in general terms; otherwise the score is worthless</td></tr>
+      <tr><td>9</td><td>Built a top-5 cap that could hide urgent items</td><td>Me</td><td>No cap; group by severity</td></tr>
+      <tr><td>10</td><td>Offered to send notes to a place its tool couldn't reach</td><td>AI, when it loaded the tool (weaker)</td><td>Check a capability before promising it</td></tr>
+      <tr><td>11</td><td>Assumed payments are positive amounts</td><td>A live read-only probe I asked for</td><td>Sign fixed; 4 tests now guard it</td></tr>
+      <tr><td>12</td><td>Concluded from one read that the API drops reservation notes</td><td>A later live read found the note</td><td>One read is an observation, not a fact</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:10px">Also: the AI's first false alarms were <i>our</i> fault. The summary we gave the model hid a 0.00 night, and one test case was ambiguous. When an AI looks wrong, first check what it was given.</p>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Speed: research at scale, a working prototype in about a day and a half.</li>
+  <li>Tell the top-5 cap story: the most interesting one, because it came from my own risk list.</li>
+  <li>Negative payments: one live read beats a plausible fixture.</li>
+  <li>Lesson: AI follows the last instruction literally. Scope, assumptions and "done" are mine.</li>
+</div>
+</section>
+
+<section class="slide" id="s12" data-title="No PM, no designer · what's next" data-min="1.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">4</span>How I work</p>
+  <h2>Without a PM or a designer, the evidence and the users kept me honest.</h2>
+  <div class="split" style="margin-top:22px">
+    <div class="grid g2">
+      <div class="card"><div class="k">Alignment</div><p class="small" style="margin:0">Anchored in Mews's own signals: the removed night audit, the Hotelier Survey ("systems working together"), Smart Tasks. Built to sit <i>inside</i> Mews; an owner on Reddit: "The more 3rd party integrations you have the higher likelihood of another point of failure".</p></div>
+      <div class="card"><div class="k">UX quality</div><p class="small" style="margin:0">Principles from people, not taste: no time on shift → urgent first; unfair blame → private; AI fatigue → no chatbot, just a list. Every item says what, what to do, and why.</p></div>
+      <div class="card"><div class="k">Feedback</div><p class="small" style="margin:0">Built into the product: Fixed / OK here / Wrong, recorded per rule, plus "fixed" detected from the data. The product tells me which rule is noise.</p></div>
+      <div class="card"><div class="k">Prioritisation</div><p class="small" style="margin:0">Three ideas compared side by side; one built. Then a written "stop doing" list: no new research, no more interviews, no rules beyond six. The demo and this page came first.</p></div>
+    </div>
+    <div class="card">
+      <div class="k">What I'd do next, in order</div>
+      <ol class="small" style="margin:6px 0 0;padding-left:18px">
+        <li><b>Real hotel notes</b> as a second test set → choose the model by false-alarm rate.</li>
+        <li><b>5 interviews with current night staff</b> in multi-shift hotels.</li>
+        <li><b>Run each rule silently on real data</b> before switching it on (rule 6 first: pre-auths are unverified).</li>
+        <li><b>Property settings</b> from "OK here" clicks: required fields, rates to skip.</li>
+        <li><b>Show items in the Smart Task Overview</b> and feed the unfixed ones into the handover.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="more"><summary>Honest limitations</summary><div class="body">
+    <ul>
+      <li>The prototype runs on a test set I wrote myself (26 reservations, 12 notes) plus 4 ZZ-TEST reservations in the shared Mews demo.</li>
+      <li>The AI results are a smoke test on 12 self-written notes, not an accuracy figure.</li>
+      <li>Interviews: 4 friends of friends, mostly 10+ years out of hotels, none on Mews. One highly relevant story.</li>
+      <li>The competitor scan is from marketing pages; I haven't seen Smart Tasks running.</li>
+      <li>Not tested: writing tasks to Mews, the Mews web app, pre-authorisations on real data.</li>
+    </ul>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Brief item 7: alignment, UX, feedback, prioritisation. One sentence each.</li>
+  <li>"Stop doing" list: prioritisation is also saying no.</li>
+  <li>Next steps in order. Number 1 is the cheapest and teaches the most.</li>
+</div>
+</section>
+
+<section class="slide hero" id="s13" data-title="Questions for you" data-min="0.5">
+<div class="wrap">
+  <p class="eyebrow">Thank you</p>
+  <h1>Questions I'd love to ask you</h1>
+  <ul class="clean" style="font-size:20px;max-width:900px;margin-top:20px">
+    <li>Where would a check like this live in Mews: in Smart Tasks, in a shift logbook, or somewhere else?</li>
+    <li>Since the night audit went away, what do you hear from hotels about how they catch the day's mistakes?</li>
+    <li>In real hotels, how often is a pre-authorisation linked to the reservation? That decides whether rule 6 works live.</li>
+  </ul>
+  <div class="titleband"><div><div class="name">End-of-shift check</div><div class="sub">Find the mistakes before the next shift inherits them.</div></div><div class="sub">Zuzana · December 2026</div></div>
+</div>
+<div class="notes">
+  <li>Leave this up during Q&amp;A.</li>
+  <li>Ask one question if there's a pause.</li>
+</div>
+</section>
+
+<footer><div class="wrap">Take-home presentation for a Product Builder interview, December 2026. Not an official Mews page. All demo data is fake (ZZ-TEST, example.com). Keyboard: <b>P</b> present · <b>← →</b> move · <b>M</b> show details while presenting · <b>N</b> open speaker notes in a new window.</div></footer>
+
+<div id="hud"><i></i></div><div id="hudtxt"></div>
+
+<div id="notesapp">
+  <div class="clock"><span class="t" id="nclock">00:00</span><span class="p" id="nplan"></span></div>
+  <div><button onclick="NotesView.send(-1)">◂ Prev</button><button onclick="NotesView.send(1)">Next ▸</button><button onclick="NotesView.reset()">Reset timer</button></div>
+  <h2 id="ntitle"></h2>
+  <ul class="nb" id="nbody"></ul>
+  <div class="next" id="nnext"></div>
+</div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('section.slide')];
+  const ch=('BroadcastChannel' in window)?new BroadcastChannel('shiftcheck-deck'):null;
+  const planned=slides.map(s=>parseFloat(s.dataset.min||0));
+  const total=planned.reduce((a,b)=>a+b,0);
+  let i=0;
+
+  const Deck={
+    start(){document.body.classList.add('present');this.go(this.fromHash());try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}},
+    stop(){document.body.classList.remove('present','showmore');slides.forEach(s=>s.classList.remove('active'));try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}slides[i].scrollIntoView()},
+    fromHash(){const k=slides.findIndex(s=>'#'+s.id===location.hash);return k<0?0:k},
+    go(n){i=Math.max(0,Math.min(slides.length-1,n));
+      slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+      document.querySelector('#hud i').style.width=((i+1)/slides.length*100)+'%';
+      document.getElementById('hudtxt').textContent=(i+1)+' / '+slides.length;
+      history.replaceState(null,'','#'+slides[i].id); window.scrollTo(0,0);
+      ch&&ch.postMessage({type:'slide',i});
+    },
+    step(d){this.go(i+d)}
+  };
+  window.Deck=Deck;
+
+  document.addEventListener('keydown',e=>{
+    if(document.body.classList.contains('notesview'))return;
+    if(e.target.closest('input,textarea,video'))return;
+    const k=e.key;
+    if(k==='p'||k==='P'){document.body.classList.contains('present')?Deck.stop():Deck.start();return}
+    if(k==='n'||k==='N'){window.open(location.pathname+'?notes'+location.hash,'shiftnotes','width=820,height=720');return}
+    if(!document.body.classList.contains('present'))return;
+    if(k==='m'||k==='M'){document.body.classList.toggle('showmore');return}
+    if(k==='Escape'){Deck.stop();return}
+    if(['ArrowRight','PageDown',' ','ArrowDown'].includes(k)){e.preventDefault();Deck.step(1)}
+    if(['ArrowLeft','PageUp','ArrowUp'].includes(k)){e.preventDefault();Deck.step(-1)}
+    if(k==='Home')Deck.go(0); if(k==='End')Deck.go(slides.length-1);
+  });
+  if(ch) ch.onmessage=m=>{ if(m.data.type==='nav' && document.body.classList.contains('present')) Deck.step(m.data.d); if(m.data.type==='hello') ch.postMessage({type:'slide',i}); };
+
+  /* notes window */
+  if(new URLSearchParams(location.search).has('notes')){
+    document.body.classList.add('notesview');
+    let cur=0,t0=Date.now(),slideStart=Date.now();
+    const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+    const show=n=>{cur=n;slideStart=Date.now();const s=slides[n];
+      document.getElementById('ntitle').textContent=(n+1)+'. '+s.dataset.title;
+      document.getElementById('nbody').innerHTML=(s.querySelector('.notes')||{}).innerHTML||'';
+      const nx=slides[n+1];document.getElementById('nnext').textContent=nx?('Next: '+nx.dataset.title):'Last slide';};
+    window.NotesView={send(d){ch&&ch.postMessage({type:'nav',d})},reset(){t0=Date.now();slideStart=Date.now()}};
+    if(ch){ch.onmessage=m=>{if(m.data.type==='slide')show(m.data.i)};ch.postMessage({type:'hello'})}
+    show(Math.max(0,slides.findIndex(s=>'#'+s.id===location.hash)));
+    setInterval(()=>{const el=(Date.now()-t0)/1000,sl=(Date.now()-slideStart)/1000,pl=planned[cur]*60;
+      const before=planned.slice(0,cur+1).reduce((a,b)=>a+b,0)*60;
+      document.getElementById('nclock').textContent=fmt(el);
+      const p=document.getElementById('nplan');
+      p.innerHTML='this slide '+fmt(sl)+' / plan '+fmt(pl)+' · should be done by '+fmt(before)+' · total plan '+fmt(total*60);
+      p.classList.toggle('late',el>before+30);},500);
+    document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();NotesView.send(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();NotesView.send(-1)}});
+  }
+  if(new URLSearchParams(location.search).has('present')) Deck.start();
+})();
+</script>
+</body>
+</html>
