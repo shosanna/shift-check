@@ -465,20 +465,8 @@
 <div class="wrap">
   <p class="eyebrow"><span class="n">2</span>The solution</p>
   <h2>Live demo</h2>
-  <div class="split" style="margin-top:22px">
-    <div>
-      <ol class="steps">
-        <li><b>Test set, rules only.</b> 26 reservations from one evening shift, each with its expected answer written before the code. <span class="w">#5024 is the opening story: 240.00 not covered.</span></li>
-        <li><b>Turn on the AI check.</b> Notes that contradict the reservation, e.g. "moved to 214" while the reservation still says 210. <span class="w">Opus vs Haiku, and the cost of each.</span></li>
-        <li><b>Fixed / OK here / Wrong.</b> "Fixed" never hides an item: if the problem is still in the data, the item says so.</li>
-        <li><b>Switch to Mews, live.</b> Read-only, only our own ZZ-TEST reservations in the shared demo. The AI catches "paid in full by bank transfer" when nothing was paid.</li>
-        <li><b>The guest pays at the desk.</b> One fake payment is written to Mews; run the check again and the item is gone. <span class="w">Reservation #173183</span></li>
-      </ol>
-      <p class="small muted" style="margin-top:14px">Everything shown is fake data: <code>example.com</code> emails, guests tagged ZZ-TEST.</p>
-    </div>
-    <figure><img class="shot" src="img/live-ai.jpg" alt="Live mode on the Mews demo: no card items and an AI-detected contradiction"><figcaption>Live from the Mews demo: the AI flags a note saying "prepaid" on a reservation with nothing paid ($0.018 for the run).</figcaption></figure>
-  </div>
-  <details class="more" id="videos"><summary>Backup recordings (if the live demo fails)</summary><div class="body">
+  <p class="lead" style="margin-bottom:26px">Test set, rules only <span class="muted">→</span> AI reads the notes <span class="muted">→</span> Fixed / OK here / Wrong <span class="muted">→</span> live Mews demo <span class="muted">→</span> the guest pays at the desk, the item is gone.</p>
+  <div class="k">Recordings of the same demo</div>
     <div class="grid g2">
       <div><h3>1 · Test set, AI check, feedback buttons</h3>
         <div class="vid"><video controls preload="none" poster="video/demo1.jpg" src="video/demo1.mp4"></video></div>
@@ -487,10 +475,7 @@
         <div class="vid"><video controls preload="none" poster="video/demo2.jpg" src="video/demo2.mp4"></video></div>
         <p class="small muted" style="margin-top:6px">0:59 · <a href="https://youtu.be/3TSU-Ra7jqI" target="_blank" rel="noopener">also on YouTube</a></p></div>
     </div>
-  </div></details>
-  <details class="more"><summary>What the person on shift sees after pressing "Fixed"</summary><div class="body">
-    <figure><img class="shot" src="img/list-feedback.jpg" alt="An item marked fixed that is still in the data shows a warning" style="max-width:560px"><figcaption>"You marked this as fixed, but the problem is still in the data. Was the change saved?" "Fixed" is checked against the data, not just taken on trust.</figcaption></figure>
-  </div></details>
+  <p class="small muted" style="margin-top:14px">Everything shown is fake data: <code>example.com</code> emails, guests tagged ZZ-TEST in the shared Mews demo.</p>
 </div>
 <div class="notes">
   <li>Switch to the prototype tab: <code>make web</code> → http://127.0.0.1:8000</li>
@@ -499,7 +484,7 @@
   <li>3 · Press Fixed on James Cole (#5011) → Run again → "still in the data".</li>
   <li>4 · Switch to "Mews demo, live" → Run → the prepaid note caught by AI.</li>
   <li>5 · Terminal: <code>python3 scripts/demo_add_payment.py 173183 --yes</code> → Run → gone.</li>
-  <li>If anything fails: open "Backup recordings" on this slide.</li>
+  <li>If anything fails: come back to this slide and play a recording.</li>
 </div>
 </section>
 
