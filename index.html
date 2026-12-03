@@ -602,7 +602,7 @@
     <div>
       <h3>Why it's built this way</h3>
       <ul class="clean small">
-        <li><b>Python, almost no dependencies.</b> For a two-day prototype: rules run free and offline on any laptop, the Anthropic SDK is first-class, and reviewers can read it. <b>In production it would follow Mews's own stack:</b> what carries over is the test set, the prompt and the evaluation, not the language.</li>
+        <li><b>Python, almost no dependencies.</b> Rules run free and offline on any laptop; only the AI check needs the SDK.</li>
         <li><b>A snapshot layer.</b> The test set and live Mews go through the same code, so tests on the test set say something about live mode.</li>
         <li><b>One AI call per reservation with notes.</b> Cost grows with notes, not hotel size. One failed call can't sink the list, and the list says which notes weren't checked.</li>
         <li><b>Fixed JSON answer.</b> No guessing when reading the reply; an empty list means "nothing wrong".</li>
@@ -643,7 +643,7 @@ Never blame a person. If the note came from the booking channel import, say the 
 <div class="notes">
   <li>Walk the diagram top to bottom in 30 seconds.</li>
   <li>Pick two reasons to say out loud: the snapshot layer, and one AI call per reservation with notes.</li>
-  <li>If asked "why Python?": almost no dependencies, readable, runs anywhere. In Mews it would follow Mews's stack.</li>
+  <li>If asked "why Python?": a two-day prototype → rules run with nothing installed, the Anthropic SDK is first-class, easy for reviewers to read. In production: Mews's own stack. What carries over is the test set, prompt and evaluation, not the language.</li>
 </div>
 </section>
 
@@ -732,7 +732,7 @@ Notes:
 <section class="slide" id="s8c" data-title="How I know the AI check works" data-min="2">
 <div class="wrap">
   <p class="eyebrow"><span class="n">3</span>Making it real</p>
-  <h2>How I know the AI check works, and how I'd swap the model.</h2>
+  <h2>How I know the AI check works.</h2>
   <div class="split" style="margin-top:20px;grid-template-columns:1.05fr .95fr;gap:28px">
     <div class="evloop">
       <div class="card"><h3><span class="n">1</span>A test set that can't be gamed</h3><p class="small" style="margin:0">26 reservations: clean, caught by rules, look-alikes, AI-only, and <b>traps</b> the AI must not flag (a negation, a Czech note, a vague "VIP").</p></div>
@@ -748,14 +748,6 @@ Notes:
         <tr><td><b>Haiku 5.5</b></td><td class="ok">3/3 · 3/3 · 3/3</td><td>1 · 0 · 1</td><td>~$0.0024</td></tr>
       </table>
       <p class="small muted" style="margin-top:6px">Haiku's false alarm is always the same "late arrival 01:30" note: arguable rather than wrong. It's 30× cheaper.</p>
-      <div class="card pink" style="margin-top:14px">
-        <div class="k" style="color:var(--pink-ink)">Swapping the model</div>
-        <ol class="small" style="margin:4px 0 0;padding-left:18px">
-          <li><b>Offline:</b> same test set, same versions. Pass rule set in advance: every contradiction caught, no more false alarms than today, then cost and speed.</li>
-          <li><b>Shadow:</b> run it silently next to the current model on real shifts; read every disagreement.</li>
-          <li><b>Live:</b> watch "Wrong" clicks per rule; roll back if they rise.</li>
-        </ol>
-      </div>
       <p class="small" style="margin-top:10px"><span class="tag as">honest limit</span> 12 notes I wrote myself: a smoke test, not an accuracy figure. The next step is real notes from a hotel.</p>
     </div>
   </div>
@@ -783,7 +775,8 @@ Notes:
   <li>"This is the part I'm proudest of. An AI feature is only as good as how you check it."</li>
   <li>Walk the 4 boxes: a test set with traps, answers before code, repeat and version, check the input first.</li>
   <li>Results: both catch everything; Opus has no false alarms, Haiku is 30× cheaper with one arguable false alarm.</li>
-  <li>Model swap: offline gate → shadow → live signal. Then the honest limit: 12 notes.</li>
+  <li>Then the honest limit: 12 notes.</li>
+  <li>If asked how to swap the model: same test set and versions, a pass rule set in advance → run silently next to the current model → watch "Wrong" clicks, roll back if they rise.</li>
 </div>
 </section>
 
