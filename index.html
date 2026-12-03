@@ -139,11 +139,22 @@
 
   .vid{background:#000;border-radius:12px;overflow:hidden}
   footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+  /* under the hood */
+  .stepio{display:grid;gap:8px}
+  .stepio .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+  .stepio pre{margin:0;font-size:12px;padding:12px 14px}
+  .stepio .arrow{text-align:center;color:var(--muted);font-size:13px;line-height:1}
+  .appcard{background:#1b1b1b;color:#eee;border-radius:12px;border-left:4px solid #e86a74;padding:12px 14px;font-size:13px;line-height:1.45}
+  .appcard b{color:#fff} .appcard .ai{background:#2f2d63;color:#c9c3ff;border-radius:6px;padding:1px 6px;font-size:11px;margin-left:6px}
+  .appcard .m{color:#9a9a9a;font-size:11.5px;margin-top:4px}
+  table.gap td:first-child{font-weight:600;white-space:nowrap}
+  table.gap td{font-size:14px;padding:8px 8px}
   .notes{display:none}
 
   /* ===== present mode ===== */
   body.present nav.top, body.present footer{display:none}
-  body.present section.slide{display:none;min-height:100vh;padding:56px 0 70px;border:0}
+  body.present section.slide{display:none;min-height:100vh;padding:28px 0 36px;border:0}
   body.present section.slide.active{display:flex;align-items:center}
   body.present section.slide>.wrap{width:100%}
   body.present details.more{display:none}
@@ -536,6 +547,100 @@ Never blame a person. If the note came from the booking channel import, say the 
 </div>
 </section>
 
+<section class="slide" id="s8b" data-title="Under the hood" data-min="1.5">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <h2>What the Mews API gave me shaped the design.</h2>
+  <div class="split" style="margin-top:20px;grid-template-columns:1fr 1fr">
+    <div>
+      <h3>What the API lacks, and what I designed because of it</h3>
+      <table class="gap">
+        <tr><th>The API has…</th><th>So the check…</th></tr>
+        <tr><td>No balance field</td><td>Works out the balance: charges minus payments, read separately</td></tr>
+        <tr><td>No extension history</td><td>Compares the stay's value so far with the money secured (rule 6), so it doesn't need history</td></tr>
+        <tr><td>No room-move history</td><td>Has no "moved without a note" rule: I dropped it</td></tr>
+        <tr><td>Only the <i>last</i> person to change it</td><td>Says only "you / before your shift / channel / integration", never a colleague</td></tr>
+        <tr><td>Payments as negative amounts</td><td>Found by a live read, not the docs. Sign fixed; 4 tests guard it</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:10px">Live mode makes about a dozen read-only calls per run. The code refuses anything that isn't a read.</p>
+    </div>
+    <div class="stepio">
+      <div class="lbl"><span>1 · What the model gets (plain facts, no IDs)</span><span>#5017</span></div>
+<pre>Reservation 5017, state: Started
+Assigned room: 210
+Last change came from: you, this shift
+Charges (GBP):
+  - 2026-11-30 Accommodation: 120.00 (unpaid)
+  …
+Notes:
+  - "Moved to 214, air conditioning broken in 210."</pre>
+      <div class="arrow">↓ one call · fixed answer format · 1,063 tokens in, 154 out · 2.5 s</div>
+      <div class="lbl"><span>2 · What it answers (JSON)</span></div>
+<pre>{"note_quote": "Moved to 214, air conditioning broken in 210.",
+ "data_field": "Assigned room",
+ "severity":   "high",
+ "problem": "… moved to room 214 …, but the system
+             still shows room 210 as assigned.",
+ "action":  "Confirm … then change the assigned room to 214 …"}</pre>
+      <div class="arrow">↓ rendered the same way as a rule's item</div>
+      <div class="appcard"><b>Emily Ward · room 210</b><span class="ai">AI</span><br>The note says the guest was moved to room 214 …, but the system still shows room 210.<br>→ Confirm the guest is in 214, then change the assigned room…<div class="m">Checked against: AI: note vs. Assigned room · Last changed: you, this shift</div></div>
+    </div>
+  </div>
+  <details class="more"><summary>Which API call feeds which check</summary><div class="body">
+    <table>
+      <tr><th>Connector API call (read-only)</th><th>Used by</th></tr>
+      <tr><td><code>reservations/getAll</code></td><td>Every check: state, dates, room, company or agency, who changed it last</td></tr>
+      <tr><td><code>creditCards/getAll</code></td><td>No card (cards sit on the guest, not the reservation)</td></tr>
+      <tr><td><code>orderItems/getAll</code></td><td>No card, stay not covered, zero-price night, AI (every charge on its own line)</td></tr>
+      <tr><td><code>payments/getAll</code></td><td>No card (balance), stay not covered, AI (total paid)</td></tr>
+      <tr><td><code>preauthorizations/getAllByCustomers</code></td><td>Stay not covered. You can only ask per guest, then match the reservation yourself</td></tr>
+      <tr><td><code>serviceOrderNotes/getAll</code></td><td>Zero-price night, arrival with no note, AI</td></tr>
+      <tr><td><code>customers/getAll</code>, <code>identityDocuments/getAll</code></td><td>Registration (nationality, ID document), names</td></tr>
+      <tr><td><code>resources</code>, <code>rates</code>, <code>companies</code></td><td>Readable names for the list and for the model</td></tr>
+    </table>
+  </div></details>
+  <details class="more"><summary>What the Mews demo actually fills (read-only probe, 1 Dec)</summary><div class="body">
+    <p>Before writing any rule, I ran a read-only script over 106 active reservations and 97 guests in the demo to see which fields are really filled:</p>
+    <table>
+      <tr><th>Field</th><th>Filled</th><th>What it changed</th></tr>
+      <tr><td>Card on the reservation</td><td>0 of 106</td><td>Cards are on the guest; read them there</td></tr>
+      <tr><td>Guest with an active card</td><td>8 of 106 reservations</td><td>A plain "no card" rule would flag almost everything → only with unpaid charges and no company</td></tr>
+      <tr><td>Nationality / birth date</td><td>49% / 25%</td><td>Required fields differ by country → a property setting</td></tr>
+      <tr><td>ID documents</td><td>26 of 97 guests</td><td>Same: the property decides</td></tr>
+      <tr><td><code>Amount</code> vs <code>OriginalAmount</code></td><td>Differ only by currency conversion</td><td>A manual price change can't be detected this way; only a 0.00 night can be checked</td></tr>
+      <tr><td>Pre-authorisations</td><td>0 returned</td><td>Their shape is <b>still unverified</b>; rule 6 relies on the docs for them</td></tr>
+    </table>
+  </div></details>
+  <details class="more"><summary>The test set: built so the score can't lie</summary><div class="body">
+    <p>26 invented reservations from one evening shift of a 40-room hotel, in Mews API shapes. The expected answer for each was written <b>before</b> any check code or prompt existed.</p>
+    <table>
+      <tr><th>Kind</th><th>Count</th><th>Why it's there</th></tr>
+      <tr><td>Clean</td><td>8</td><td>Most of an evening is fine. The check must stay quiet.</td></tr>
+      <tr><td>Caught by a rule</td><td>6</td><td>Each rule fires at least once</td></tr>
+      <tr><td>Look-alikes</td><td>5</td><td>Look wrong but are fine: company pays, comp explained in a note, late arrival announced, deposit raised at the extension</td></tr>
+      <tr><td>Only the AI can catch</td><td>3</td><td>A note contradicts the data: room, who pays, prepaid breakfast</td></tr>
+      <tr><td>Traps for the AI</td><td>4</td><td>It must <i>not</i> flag them: a negation, an already-resolved request, a Czech note, a vague "VIP"</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:8px">The AI check's instructions contain no examples from this set; otherwise the score would be meaningless. AI results are saved per run and grouped by test-set version and prompt version, so only comparable runs are compared.</p>
+  </div></details>
+  <details class="more"><summary>If Mews built it: the production version <span class="tag me">my design, not built</span></summary><div class="body">
+    <ol>
+      <li><b>Trigger:</b> the end of each shift, from the property's own shift times, plus a manual "Run check". One job per property, in a queue.</li>
+      <li><b>Data:</b> as a native feature it reads Mews's own data, not the public API, and can keep a shift's snapshot fresh from change events instead of re-reading everything.</li>
+      <li><b>Rules:</b> cheap, run in-process, with settings per property (required fields, rates to skip, what "OK here" has taught it).</li>
+      <li><b>AI calls:</b> only reservations whose notes are new or changed this shift (an unchanged note was already checked), sent through a rate-limited queue with retries and a cost budget per property. Start with the cheaper model; whether a bigger model should double-check high-severity findings is something to measure, not assume.</li>
+      <li><b>Output:</b> into the place staff already look (e.g. the Smart Task Overview). Unfixed items feed the handover or logbook.</li>
+      <li><b>Health:</b> the same events the prototype records, sent to Mews's monitoring, with alerts on AI failure rate, cost, items per shift and dismissals per rule. No staff identity in any of it.</li>
+    </ol>
+  </div></details>
+</div>
+<div class="notes">
+  <li>Left: "I read the API before writing rules, and what it lacks changed the design." Pick two rows: no balance, negative payments.</li>
+  <li>Right: walk the three boxes. "This is all the AI check is: plain facts in, a fixed answer out, the same card as a rule."</li>
+  <li>If the engineer digs in: open the test set fold-out (M key).</li>
+</div>
+</section>
+
 <section class="slide" id="s9" data-title="Ready for production?" data-min="2">
 <div class="wrap">
   <p class="eyebrow"><span class="n">3</span>Making it real</p>
@@ -764,7 +869,7 @@ Never blame a person. If the note came from the booking channel import, say the 
 
   const Deck={
     start(){document.body.classList.add('present');this.go(this.fromHash());try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}},
-    stop(){document.body.classList.remove('present','showmore');slides.forEach(s=>s.classList.remove('active'));try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}slides[i].scrollIntoView()},
+    stop(){slides.forEach(s=>{const w=s.querySelector('.wrap');if(w)w.style.zoom=''});document.body.classList.remove('present','showmore');slides.forEach(s=>s.classList.remove('active'));try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}slides[i].scrollIntoView()},
     fromHash(){const k=slides.findIndex(s=>'#'+s.id===location.hash);return k<0?0:k},
     go(n){i=Math.max(0,Math.min(slides.length-1,n));
       slides.forEach((s,k)=>s.classList.toggle('active',k===i));
@@ -772,10 +877,16 @@ Never blame a person. If the note came from the booking channel import, say the 
       document.getElementById('hudtxt').textContent=(i+1)+' / '+slides.length;
       history.replaceState(null,'','#'+slides[i].id); window.scrollTo(0,0);
       ch&&ch.postMessage({type:'slide',i});
+      this.fit(); setTimeout(()=>this.fit(),250);
     },
+    fit(){const w=slides[i].querySelector('.wrap');if(!w)return;w.style.zoom=1;
+      const avail=window.innerHeight-64, h=w.scrollHeight;
+      if(h>avail) w.style.zoom=Math.max(0.7,avail/h);},
     step(d){this.go(i+d)}
   };
   window.Deck=Deck;
+  window.addEventListener('resize',()=>{if(document.body.classList.contains('present'))Deck.fit()});
+  window.addEventListener('load',()=>{if(document.body.classList.contains('present'))Deck.fit()});
 
   document.addEventListener('keydown',e=>{
     if(document.body.classList.contains('notesview'))return;
@@ -784,7 +895,7 @@ Never blame a person. If the note came from the booking channel import, say the 
     if(k==='p'||k==='P'){document.body.classList.contains('present')?Deck.stop():Deck.start();return}
     if(k==='n'||k==='N'){window.open(location.pathname+'?notes'+location.hash,'shiftnotes','width=820,height=720');return}
     if(!document.body.classList.contains('present'))return;
-    if(k==='m'||k==='M'){document.body.classList.toggle('showmore');return}
+    if(k==='m'||k==='M'){document.body.classList.toggle('showmore');Deck.fit();return}
     if(k==='Escape'){Deck.stop();return}
     if(['ArrowRight','PageDown',' ','ArrowDown'].includes(k)){e.preventDefault();Deck.step(1)}
     if(['ArrowLeft','PageUp','ArrowUp'].includes(k)){e.preventDefault();Deck.step(-1)}
