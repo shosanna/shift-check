@@ -196,6 +196,23 @@
   .mock .eos{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--pink-soft);color:var(--pink-ink)}
   .mockfoot{font-size:13px;margin-top:8px}
   .mockfoot b{display:inline-block;min-width:44px}
+
+  /* UX approaches */
+  .appr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.appr{grid-template-columns:1fr}}
+  .appr .card{display:flex;flex-direction:column;gap:10px;padding:18px}
+  .appr .card h3{font-size:18px;margin:0}
+  .appr .sk{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;line-height:1.35;min-height:132px}
+  .appr .sk .g{font-weight:700;color:var(--ink-2);margin:2px 0 4px;font-size:11.5px}
+  .appr .sk .r{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 7px;margin-bottom:4px}
+  .appr .sk .b{font-size:10.5px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .appr .sk .b.g2{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+  .appr .sk .one{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+  .appr .sk .one .t{font-size:14px;font-weight:800;margin:3px 0}
+  .appr .sk .field{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin-bottom:6px}
+  .appr .sk .warnbar{background:var(--pink-soft);border:1px solid #ffc6d6;color:var(--pink-ink);border-radius:8px;padding:7px 8px;font-weight:600}
+  .appr .how{font-size:14px;margin:0}
+  .appr .to{font-size:13px;color:var(--muted);margin:0}
   .notes{display:none}
 
   /* ===== present mode ===== */
@@ -483,64 +500,6 @@
   <li>4 · Switch to "Mews demo, live" → Run → the prepaid note caught by AI.</li>
   <li>5 · Terminal: <code>python3 scripts/demo_add_payment.py 173183 --yes</code> → Run → gone.</li>
   <li>If anything fails: open "Backup recordings" on this slide.</li>
-</div>
-</section>
-
-<section class="slide" id="s6b" data-part="2" data-title="Designing for the person at the desk" data-min="2">
-<div class="wrap">
-  <p class="eyebrow"><span class="n">2</span>The solution</p>
-  <h2>The prototype explains itself. The real product has to help her finish.</h2>
-  <p class="lead" style="font-size:17px;margin-bottom:18px">Today's list was built to be checked and demoed: every item shows its rule and where the change came from. At 22:30 the receptionist needs something else: <b>what to do, where, and how long it takes</b>. The "why" should be one tap away, not on every card.</p>
-  <div class="mocks">
-    <div>
-      <div class="mock">
-        <div class="mt">A · Desk list, grouped by action</div>
-        <div class="grp">💻 Fix in Mews <span>3 · about 5 min</span></div>
-        <div class="row"><span class="ic">💳</span><span><b>Room 212 · 240.00 not covered</b><small>Raise the pre-authorisation</small></span><span class="btn">Open in Mews</span></div>
-        <div class="row"><span class="ic">💳</span><span><b>Room 109 · no card, 120.00 unpaid</b><small>Get a card or note who pays</small></span><span class="btn">Open in Mews</span></div>
-        <div class="row"><span class="ic">🛏️</span><span><b>Room 210 · note says moved to 214</b><small>Change the room</small> <span class="why">why?</span></span><span class="btn">Open in Mews</span></div>
-        <div class="grp">☎️ Check with the guest <span>1</span></div>
-        <div class="row"><span class="ic">🚪</span><span><b>Room 112 · due out at 10:00, still in</b><small>Call the room: left, or staying?</small></span><span class="btn ghost">Done</span></div>
-        <div class="grp">📝 Leave for nights <span>1</span></div>
-        <div class="row"><span class="ic">🌙</span><span><b>Room 201 · arrival not here yet</b><small>Add a note: late arrival or no-show?</small></span><span class="btn ghost">Add note</span></div>
-      </div>
-      <div class="mockfoot"><b>Fits:</b> the desk computer, with Mews open next to it.<br><b>Risk:</b> it's still a list to read through.</div>
-    </div>
-    <div>
-      <div class="mock">
-        <div class="mt">B · One card at a time</div>
-        <div class="phone"><div class="pc">
-          <div style="font-size:11px;color:var(--muted)">1 of 5 · fix before you go</div>
-          <div class="big2">Room 212: 240.00 not covered</div>
-          <div style="font-size:12.5px;color:var(--ink-2)">The stay was extended; the deposit wasn't raised.</div>
-          <div style="margin-top:10px"><span class="btn" style="display:block;text-align:center;padding:7px">Open in Mews</span></div>
-          <div class="sw"><span>← Later</span><span class="why">why?</span><span>OK here →</span></div>
-        </div></div>
-      </div>
-      <div class="mockfoot"><b>Fits:</b> one person on shift, a phone or tablet.<br><b>Risk:</b> a swipe can't mean "fixed". Only the data can say that.</div>
-    </div>
-    <div>
-      <div class="mock">
-        <div class="mt">C · No new screen</div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Items appear where staff already look, next to the suggestions they already get <i>(a sketch, not Mews's real UI)</i></div>
-        <div class="row"><span class="ic">✨</span><span><b>Room 305 · prepare a feather-free pillow</b><small><span class="st">Smart Task</span></small></span><span class="btn ghost">Accept</span></div>
-        <div class="row"><span class="ic">💳</span><span><b>Room 212 · 240.00 not covered</b><small><span class="eos">Before you go</span></small></span><span class="btn">Open</span></div>
-        <div class="row"><span class="ic">🛏️</span><span><b>Room 210 · note says moved to 214</b><small><span class="eos">Before you go</span></small></span><span class="btn">Open</span></div>
-        <div class="row"><span class="ic">✨</span><span><b>Room 118 · returning guest, likes a quiet room</b><small><span class="st">Smart Task</span></small></span><span class="btn ghost">Accept</span></div>
-      </div>
-      <div class="mockfoot"><b>Fits:</b> hotels already using Smart Tasks: zero new screens.<br><b>Risk:</b> Smart Tasks isn't on every Mews tier.</div>
-    </div>
-  </div>
-  <div class="card" style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
-    <div><div class="k">What I'd test first</div><p class="small" style="margin:0"><b>A vs B</b> with 5 receptionists clearing the same list: time to finish, items actually fixed in Mews, and which one they'd want tomorrow. Clickable mockups are enough; no new build.</p></div>
-    <div><div class="k">An assumption to check, not a fact</div><p class="small" style="margin:0"><b>Desk or phone?</b> Front desks work at a computer with Mews open; housekeeping works on phones. If the person on nights is alone and moving around, B wins. That's one question in the interviews.</p></div>
-  </div>
-</div>
-<div class="notes">
-  <li>Say it first: "The prototype's list was built so I could check it and you could trust it. It's not yet built for her."</li>
-  <li>What she needs: what to do, where, how long. "Why" one tap away.</li>
-  <li>A: grouped by kind of action, Open in Mews on every item. B: one card, swipe for later / OK here, but "fixed" only from the data. C: no new screen, next to Smart Tasks.</li>
-  <li>Test A vs B with 5 receptionists. Desk vs phone is an assumption I'd check.</li>
 </div>
 </section>
 
@@ -864,19 +823,109 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
       <tr><td>evaluations by version</td><td>Did a prompt or model change make the AI worse? Only same-version runs are compared</td></tr>
     </table>
   </div></details>
-  <details class="more"><summary>What live mode taught me that the docs didn't</summary><div class="body">
-    <ul>
-      <li><b>Payments are negative on the bill.</b> The rule assumed positive amounts; a live read-only call showed −10,000.00. Fixed, and the tests now fail if the sign breaks.</li>
-      <li><b>Pre-authorisations:</b> the demo returned none, so their shape and whether they carry a reservation ID are <b>still unverified</b>.</li>
-      <li><b>"Last changed by"</b> through the API shows the integration, not a person.</li>
-    </ul>
-  </div></details>
 </div>
 <div class="notes">
   <li>Tests: 36, answers written first, rules broken on purpose.</li>
   <li>Health: already recorded per run. Alerts are my proposal. If asked for proof: press M and open "The real numbers". Point at 0/38 failed, resolved during the shift, dismissed % per rule. Say: these are my practice runs.</li>
   <li>What breaks first: AI cost and model choice. Then rule noise on real data. Say "29 of 31".</li>
   <li>"I don't know yet" about pre-auths, and how I'd find out.</li>
+</div>
+</section>
+
+<section class="slide" id="s9b" data-part="4" data-title="Ready for the person at the desk?" data-min="2">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">4</span>Path to production</p>
+  <h2>Ready for the person at the desk?</h2>
+  <p class="lead" style="font-size:17px;margin-bottom:18px">Today's list was built to check and demo the logic. The real one has to help her finish. Three ways to design it:</p>
+  <div class="appr">
+    <div class="card">
+      <h3>1 · Checklist</h3>
+      <div class="sk">
+        <div class="g">💻 Fix in Mews · 3</div>
+        <div class="r"><span>Room 212 · 240.00 not covered</span><span class="b">Open in Mews</span></div>
+        <div class="r"><span>Room 210 · note says 214</span><span class="b">Open in Mews</span></div>
+        <div class="g">☎️ Check with the guest · 1</div>
+        <div class="r"><span>Room 112 · due out, still in</span><span class="b g2">Done</span></div>
+      </div>
+      <p class="how">Today's list, grouped by kind of action, with "Open in Mews" on every item.</p>
+      <p class="to">A small step from the prototype; still a list to read through.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Next action</h3>
+      <div class="sk">
+        <div class="one">
+          <div style="font-size:10.5px;color:var(--muted)">1 of 5 · most urgent first</div>
+          <div class="t">Room 212: 240.00 not covered</div>
+          <div style="color:var(--ink-2);margin-bottom:8px">Guest leaves tomorrow 7:00</div>
+          <div style="display:flex;gap:6px"><span class="b">Open in Mews</span><span class="b g2">Next →</span></div>
+        </div>
+      </div>
+      <p class="how">One item at a time, ordered by deadline and money at risk, until the list is clear.</p>
+      <p class="to">Less to think about; harder to see the whole picture.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Prevent at the source</h3>
+      <div class="sk">
+        <div class="g">Extend stay · Room 212</div>
+        <div class="field"><span>Departure</span><b>5 Dec (+3 nights)</b></div>
+        <div class="warnbar">⚠ The deposit covers 2 nights; the stay is now 5.<br><span style="font-weight:500">Raise the pre-authorisation now?</span></div>
+      </div>
+      <p class="how">No list: the warning appears at the moment the mistake is made.</p>
+      <p class="to">Stops mistakes instead of catching them; needs changes deep inside Mews's own screens.</p>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="k">Applies to all three, not a choice</div><p class="small" style="margin:0">It lives inside Mews, next to Smart Tasks, and works at the desk and on a phone. Which one matters more is a question for the night-staff interviews.</p></div>
+    <div class="card"><div class="k">How I'd decide</div><p class="small" style="margin:0">Test 1 vs 2 with 5 receptionists clearing the same list: time to finish, items actually fixed. 3 is the long-term direction, once the pilot shows which mistakes repeat.</p></div>
+  </div>
+  <details class="more"><summary>Detailed mockups: desk list, phone card, inside the Smart Task Overview</summary><div class="body">
+  <div class="mocks">
+    <div>
+      <div class="mock">
+        <div class="mt">A · Desk list, grouped by action</div>
+        <div class="grp">💻 Fix in Mews <span>3 · about 5 min</span></div>
+        <div class="row"><span class="ic">💳</span><span><b>Room 212 · 240.00 not covered</b><small>Raise the pre-authorisation</small></span><span class="btn">Open in Mews</span></div>
+        <div class="row"><span class="ic">💳</span><span><b>Room 109 · no card, 120.00 unpaid</b><small>Get a card or note who pays</small></span><span class="btn">Open in Mews</span></div>
+        <div class="row"><span class="ic">🛏️</span><span><b>Room 210 · note says moved to 214</b><small>Change the room</small> <span class="why">why?</span></span><span class="btn">Open in Mews</span></div>
+        <div class="grp">☎️ Check with the guest <span>1</span></div>
+        <div class="row"><span class="ic">🚪</span><span><b>Room 112 · due out at 10:00, still in</b><small>Call the room: left, or staying?</small></span><span class="btn ghost">Done</span></div>
+        <div class="grp">📝 Leave for nights <span>1</span></div>
+        <div class="row"><span class="ic">🌙</span><span><b>Room 201 · arrival not here yet</b><small>Add a note: late arrival or no-show?</small></span><span class="btn ghost">Add note</span></div>
+      </div>
+      <div class="mockfoot"><b>Fits:</b> the desk computer, with Mews open next to it.<br><b>Risk:</b> it's still a list to read through.</div>
+    </div>
+    <div>
+      <div class="mock">
+        <div class="mt">B · One card at a time</div>
+        <div class="phone"><div class="pc">
+          <div style="font-size:11px;color:var(--muted)">1 of 5 · fix before you go</div>
+          <div class="big2">Room 212: 240.00 not covered</div>
+          <div style="font-size:12.5px;color:var(--ink-2)">The stay was extended; the deposit wasn't raised.</div>
+          <div style="margin-top:10px"><span class="btn" style="display:block;text-align:center;padding:7px">Open in Mews</span></div>
+          <div class="sw"><span>← Later</span><span class="why">why?</span><span>OK here →</span></div>
+        </div></div>
+      </div>
+      <div class="mockfoot"><b>Fits:</b> one person on shift, a phone or tablet.<br><b>Risk:</b> a swipe can't mean "fixed". Only the data can say that.</div>
+    </div>
+    <div>
+      <div class="mock">
+        <div class="mt">C · No new screen</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Items appear where staff already look, next to the suggestions they already get <i>(a sketch, not Mews's real UI)</i></div>
+        <div class="row"><span class="ic">✨</span><span><b>Room 305 · prepare a feather-free pillow</b><small><span class="st">Smart Task</span></small></span><span class="btn ghost">Accept</span></div>
+        <div class="row"><span class="ic">💳</span><span><b>Room 212 · 240.00 not covered</b><small><span class="eos">Before you go</span></small></span><span class="btn">Open</span></div>
+        <div class="row"><span class="ic">🛏️</span><span><b>Room 210 · note says moved to 214</b><small><span class="eos">Before you go</span></small></span><span class="btn">Open</span></div>
+        <div class="row"><span class="ic">✨</span><span><b>Room 118 · returning guest, likes a quiet room</b><small><span class="st">Smart Task</span></small></span><span class="btn ghost">Accept</span></div>
+      </div>
+      <div class="mockfoot"><b>Fits:</b> hotels already using Smart Tasks: zero new screens.<br><b>Risk:</b> Smart Tasks isn't on every Mews tier.</div>
+    </div>
+  </div>
+  </div></details>
+</div>
+<div class="notes">
+  <li>"The list you saw was built so I could check the logic. It's not yet built for her."</li>
+  <li>Three real design approaches: a checklist grouped by action, next action one at a time, and preventing the mistake at the source.</li>
+  <li>Inside Mews and desk vs phone apply to all three: not the choice.</li>
+  <li>Test 1 vs 2 with 5 receptionists. 3 is where it should end up.</li>
 </div>
 </section>
 
@@ -970,7 +1019,7 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
     <div class="card">
       <div class="k">What I'd build next, in order</div>
       <ol class="small" style="margin:6px 0 0;padding-left:18px">
-        <li><b>Inside Mews:</b> "Open in Mews" on every item, in the layout that wins the A vs B test, and the items in the Smart Task Overview where staff already look. The list becomes a to-do list, not another tool.</li>
+        <li><b>Inside Mews:</b> "Open in Mews" on every item, in the design that wins the checklist vs next-action test, and the items in the Smart Task Overview where staff already look. The list becomes a to-do list, not another tool.</li>
         <li><b>It runs on its own</b> before the shift ends, e.g. 45 minutes before, with a quiet "3 things to fix before you go". Nobody has to remember the button.</li>
         <li><b>Property settings, learned from "OK here" clicks:</b> required registration fields, rates to skip, comps the hotel allows. Fewer false alarms without a settings page to fill in first.</li>
         <li><b>Every "Wrong" click on an AI item becomes a new test case,</b> so the evaluation grows from real mistakes, not only the ones I invented.</li>
