@@ -57,6 +57,7 @@
   @media (max-width:860px){.g2,.g3,.g4,.split{grid-template-columns:1fr}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .card.pink{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+  .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .card .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .card ul{margin:6px 0 0;padding-left:18px} .card li{margin:3px 0}
   ul.clean{list-style:none;padding:0;margin:0} ul.clean li{padding:7px 0 7px 26px;position:relative}
@@ -151,6 +152,46 @@
   .appcard .m{color:#9a9a9a;font-size:11.5px;margin-top:4px}
   table.gap td:first-child{font-weight:600;white-space:nowrap}
   table.gap td{font-size:14px;padding:8px 8px}
+
+  /* journey steps */
+  .journey{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:j}
+  .journey .js{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;position:relative;font-size:14px}
+  .journey .js::before{counter-increment:j;content:counter(j);position:absolute;top:-11px;left:12px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .journey .js.done{border-color:#bfe6da;background:var(--green-soft)} .journey .js.done::before{background:var(--green)}
+  .journey .js.now{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)} .journey .js.now::before{background:var(--pink)}
+  .journey .js h3{font-size:15px;margin:4px 0 4px}
+  .journey .js .gate{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-2)}
+  .journey .js .gate b{color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase;display:block}
+  @media (max-width:860px){.journey{grid-template-columns:1fr 1fr}}
+  /* eval loop */
+  .evloop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .evloop .card{padding:16px}
+  .evloop .card h3{font-size:16px}
+  .evloop .card .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;font-weight:700;margin-right:8px}
+  table.res td,table.res th{font-size:14px;padding:7px 8px}
+  table.res td.ok{color:var(--green);font-weight:700}
+  /* UX mockups */
+  .mocks{display:grid;grid-template-columns:1.15fr .8fr 1.05fr;gap:16px;align-items:start}
+  @media (max-width:860px){.mocks{grid-template-columns:1fr}}
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.4}
+  .mock .mt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink-ink);margin-bottom:8px}
+  .mock .grp{font-size:12px;font-weight:700;color:var(--ink-2);margin:10px 0 6px;display:flex;justify-content:space-between}
+  .mock .grp span{color:var(--muted);font-weight:500}
+  .mock .row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+  .mock .row .ic{font-size:15px;text-align:center}
+  .mock .row b{display:block;font-size:13px}
+  .mock .row small{color:var(--muted)}
+  .mock .btn{font-size:11.5px;font-weight:700;color:#fff;background:var(--ink);border-radius:8px;padding:4px 8px;white-space:nowrap}
+  .mock .btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+  .mock .why{font-size:11px;color:var(--violet)}
+  .phone{border:8px solid #16142b;border-radius:28px;padding:14px 12px;background:var(--bg-soft);max-width:240px;margin:0 auto}
+  .phone .pc{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line);box-shadow:0 10px 24px -12px rgba(22,20,43,.35)}
+  .phone .pc .big2{font-size:17px;font-weight:800;line-height:1.25;margin:6px 0}
+  .phone .sw{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:10px}
+  .mock .st{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--violet-soft);color:var(--violet)}
+  .mock .eos{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--pink-soft);color:var(--pink-ink)}
+  .mockfoot{font-size:13px;margin-top:8px}
+  .mockfoot b{display:inline-block;min-width:44px}
   .notes{display:none}
 
   /* ===== present mode ===== */
@@ -442,6 +483,64 @@
 </div>
 </section>
 
+<section class="slide" id="s6b" data-title="Designing for the person at the desk" data-min="2">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">2</span>What I built</p>
+  <h2>The prototype explains itself. The real product has to help her finish.</h2>
+  <p class="lead" style="font-size:17px;margin-bottom:18px">Today's list was built to be checked and demoed: every item shows its rule and where the change came from. At 22:30 the receptionist needs something else: <b>what to do, where, and how long it takes</b>. The "why" should be one tap away, not on every card.</p>
+  <div class="mocks">
+    <div>
+      <div class="mock">
+        <div class="mt">A · Desk list, grouped by action</div>
+        <div class="grp">💻 Fix in Mews <span>3 · about 5 min</span></div>
+        <div class="row"><span class="ic">💳</span><span><b>Room 212 · 240.00 not covered</b><small>Raise the pre-authorisation</small></span><span class="btn">Open in Mews</span></div>
+        <div class="row"><span class="ic">💳</span><span><b>Room 109 · no card, 120.00 unpaid</b><small>Get a card or note who pays</small></span><span class="btn">Open in Mews</span></div>
+        <div class="row"><span class="ic">🛏️</span><span><b>Room 210 · note says moved to 214</b><small>Change the room</small> <span class="why">why?</span></span><span class="btn">Open in Mews</span></div>
+        <div class="grp">☎️ Check with the guest <span>1</span></div>
+        <div class="row"><span class="ic">🚪</span><span><b>Room 112 · due out at 10:00, still in</b><small>Call the room: left, or staying?</small></span><span class="btn ghost">Done</span></div>
+        <div class="grp">📝 Leave for nights <span>1</span></div>
+        <div class="row"><span class="ic">🌙</span><span><b>Room 201 · arrival not here yet</b><small>Add a note: late arrival or no-show?</small></span><span class="btn ghost">Add note</span></div>
+      </div>
+      <div class="mockfoot"><b>Fits:</b> the desk computer, with Mews open next to it.<br><b>Risk:</b> it's still a list to read through.</div>
+    </div>
+    <div>
+      <div class="mock">
+        <div class="mt">B · One card at a time</div>
+        <div class="phone"><div class="pc">
+          <div style="font-size:11px;color:var(--muted)">1 of 5 · fix before you go</div>
+          <div class="big2">Room 212: 240.00 not covered</div>
+          <div style="font-size:12.5px;color:var(--ink-2)">The stay was extended; the deposit wasn't raised.</div>
+          <div style="margin-top:10px"><span class="btn" style="display:block;text-align:center;padding:7px">Open in Mews</span></div>
+          <div class="sw"><span>← Later</span><span class="why">why?</span><span>OK here →</span></div>
+        </div></div>
+      </div>
+      <div class="mockfoot"><b>Fits:</b> one person on shift, a phone or tablet.<br><b>Risk:</b> a swipe can't mean "fixed". Only the data can say that.</div>
+    </div>
+    <div>
+      <div class="mock">
+        <div class="mt">C · No new screen</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Items appear where staff already look, next to the suggestions they already get <i>(a sketch, not Mews's real UI)</i></div>
+        <div class="row"><span class="ic">✨</span><span><b>Room 305 · prepare a feather-free pillow</b><small><span class="st">Smart Task</span></small></span><span class="btn ghost">Accept</span></div>
+        <div class="row"><span class="ic">💳</span><span><b>Room 212 · 240.00 not covered</b><small><span class="eos">Before you go</span></small></span><span class="btn">Open</span></div>
+        <div class="row"><span class="ic">🛏️</span><span><b>Room 210 · note says moved to 214</b><small><span class="eos">Before you go</span></small></span><span class="btn">Open</span></div>
+        <div class="row"><span class="ic">✨</span><span><b>Room 118 · returning guest, likes a quiet room</b><small><span class="st">Smart Task</span></small></span><span class="btn ghost">Accept</span></div>
+      </div>
+      <div class="mockfoot"><b>Fits:</b> hotels already using Smart Tasks: zero new screens.<br><b>Risk:</b> Smart Tasks isn't on every Mews tier.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div><div class="k">What I'd test first</div><p class="small" style="margin:0"><b>A vs B</b> with 5 receptionists clearing the same list: time to finish, items actually fixed in Mews, and which one they'd want tomorrow. Clickable mockups are enough; no new build.</p></div>
+    <div><div class="k">An assumption to check, not a fact</div><p class="small" style="margin:0"><b>Desk or phone?</b> Front desks work at a computer with Mews open; housekeeping works on phones. If the person on nights is alone and moving around, B wins. That's one question in the interviews.</p></div>
+  </div>
+</div>
+<div class="notes">
+  <li>Say it first: "The prototype's list was built so I could check it and you could trust it. It's not yet built for her."</li>
+  <li>What she needs: what to do, where, how long. "Why" one tap away.</li>
+  <li>A: grouped by kind of action, Open in Mews on every item. B: one card, swipe for later / OK here, but "fixed" only from the data. C: no new screen, next to Smart Tasks.</li>
+  <li>Test A vs B with 5 receptionists. Desk vs phone is an assumption I'd check.</li>
+</div>
+</section>
+
 <section class="slide" id="s7" data-title="Key decisions and trade-offs" data-min="2">
 <div class="wrap">
   <p class="eyebrow"><span class="n">2</span>What I built</p>
@@ -503,7 +602,7 @@
     <div>
       <h3>Why it's built this way</h3>
       <ul class="clean small">
-        <li><b>Python, almost no dependencies.</b> Rules run free and offline on any laptop; only the AI check needs the SDK.</li>
+        <li><b>Python, almost no dependencies.</b> For a two-day prototype: rules run free and offline on any laptop, the Anthropic SDK is first-class, and reviewers can read it. <b>In production it would follow Mews's own stack:</b> what carries over is the test set, the prompt and the evaluation, not the language.</li>
         <li><b>A snapshot layer.</b> The test set and live Mews go through the same code, so tests on the test set say something about live mode.</li>
         <li><b>One AI call per reservation with notes.</b> Cost grows with notes, not hotel size. One failed call can't sink the list, and the list says which notes weren't checked.</li>
         <li><b>Fixed JSON answer.</b> No guessing when reading the reply; an empty list means "nothing wrong".</li>
@@ -612,18 +711,6 @@ Notes:
       <tr><td>Pre-authorisations</td><td>0 returned</td><td>Their shape is <b>still unverified</b>; rule 6 relies on the docs for them</td></tr>
     </table>
   </div></details>
-  <details class="more"><summary>The test set: built so the score can't lie</summary><div class="body">
-    <p>26 invented reservations from one evening shift of a 40-room hotel, in Mews API shapes. The expected answer for each was written <b>before</b> any check code or prompt existed.</p>
-    <table>
-      <tr><th>Kind</th><th>Count</th><th>Why it's there</th></tr>
-      <tr><td>Clean</td><td>8</td><td>Most of an evening is fine. The check must stay quiet.</td></tr>
-      <tr><td>Caught by a rule</td><td>6</td><td>Each rule fires at least once</td></tr>
-      <tr><td>Look-alikes</td><td>5</td><td>Look wrong but are fine: company pays, comp explained in a note, late arrival announced, deposit raised at the extension</td></tr>
-      <tr><td>Only the AI can catch</td><td>3</td><td>A note contradicts the data: room, who pays, prepaid breakfast</td></tr>
-      <tr><td>Traps for the AI</td><td>4</td><td>It must <i>not</i> flag them: a negation, an already-resolved request, a Czech note, a vague "VIP"</td></tr>
-    </table>
-    <p class="small muted" style="margin-top:8px">The AI check's instructions contain no examples from this set; otherwise the score would be meaningless. AI results are saved per run and grouped by test-set version and prompt version, so only comparable runs are compared.</p>
-  </div></details>
   <details class="more"><summary>If Mews built it: the production version <span class="tag me">my design, not built</span></summary><div class="body">
     <ol>
       <li><b>Trigger:</b> the end of each shift, from the property's own shift times, plus a manual "Run check". One job per property, in a queue.</li>
@@ -638,7 +725,65 @@ Notes:
 <div class="notes">
   <li>Left: "I read the API before writing rules, and what it lacks changed the design." Pick two rows: no balance, negative payments.</li>
   <li>Right: walk the three boxes. "This is all the AI check is: plain facts in, a fixed answer out, the same card as a rule."</li>
-  <li>If the engineer digs in: open the test set fold-out (M key).</li>
+  <li>The test set and the evaluation are on the next slide.</li>
+</div>
+</section>
+
+<section class="slide" id="s8c" data-title="How I know the AI check works" data-min="2">
+<div class="wrap">
+  <p class="eyebrow"><span class="n">3</span>Making it real</p>
+  <h2>How I know the AI check works, and how I'd swap the model.</h2>
+  <div class="split" style="margin-top:20px;grid-template-columns:1.05fr .95fr;gap:28px">
+    <div class="evloop">
+      <div class="card"><h3><span class="n">1</span>A test set that can't be gamed</h3><p class="small" style="margin:0">26 reservations: clean, caught by rules, look-alikes, AI-only, and <b>traps</b> the AI must not flag (a negation, a Czech note, a vague "VIP").</p></div>
+      <div class="card"><h3><span class="n">2</span>Answers before code</h3><p class="small" style="margin:0">Expected answers committed before any check or prompt existed. The prompt contains <b>no examples from the test set</b>.</p></div>
+      <div class="card"><h3><span class="n">3</span>Repeat and version</h3><p class="small" style="margin:0">The same model gives different answers on the same data. So: 3 runs per model, every run saved, grouped by test-set and prompt version.</p></div>
+      <div class="card"><h3><span class="n">4</span>Check the input before blaming the model</h3><p class="small" style="margin:0">The first false alarms were mine: my summary hid a 0.00 night, and one test case was ambiguous. Fixed, re-run, the old run kept as "pre-fix".</p></div>
+    </div>
+    <div>
+      <div class="k">Results on the test set (3 runs each)</div>
+      <table class="res">
+        <tr><th>Model</th><th>Contradictions caught</th><th>False alarms (of 9 fine notes)</th><th>Cost per run</th></tr>
+        <tr><td><b>Opus 5.5</b></td><td class="ok">3/3 · 3/3 · 3/3</td><td class="ok">0 · 0 · 0</td><td>~$0.07</td></tr>
+        <tr><td><b>Haiku 5.5</b></td><td class="ok">3/3 · 3/3 · 3/3</td><td>1 · 0 · 1</td><td>~$0.0024</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:6px">Haiku's false alarm is always the same "late arrival 01:30" note: arguable rather than wrong. It's 30× cheaper.</p>
+      <div class="card pink" style="margin-top:14px">
+        <div class="k" style="color:var(--pink-ink)">Swapping the model</div>
+        <ol class="small" style="margin:4px 0 0;padding-left:18px">
+          <li><b>Offline:</b> same test set, same versions. Pass rule set in advance: every contradiction caught, no more false alarms than today, then cost and speed.</li>
+          <li><b>Shadow:</b> run it silently next to the current model on real shifts; read every disagreement.</li>
+          <li><b>Live:</b> watch "Wrong" clicks per rule; roll back if they rise.</li>
+        </ol>
+      </div>
+      <p class="small" style="margin-top:10px"><span class="tag as">honest limit</span> 12 notes I wrote myself: a smoke test, not an accuracy figure. The next step is real notes from a hotel.</p>
+    </div>
+  </div>
+    <details class="more"><summary>The test set in detail</summary><div class="body">
+    <p>26 invented reservations from one evening shift of a 40-room hotel, in Mews API shapes. The expected answer for each was written <b>before</b> any check code or prompt existed.</p>
+    <table>
+      <tr><th>Kind</th><th>Count</th><th>Why it's there</th></tr>
+      <tr><td>Clean</td><td>8</td><td>Most of an evening is fine. The check must stay quiet.</td></tr>
+      <tr><td>Caught by a rule</td><td>6</td><td>Each rule fires at least once</td></tr>
+      <tr><td>Look-alikes</td><td>5</td><td>Look wrong but are fine: company pays, comp explained in a note, late arrival announced, deposit raised at the extension</td></tr>
+      <tr><td>Only the AI can catch</td><td>3</td><td>A note contradicts the data: room, who pays, prepaid breakfast</td></tr>
+      <tr><td>Traps for the AI</td><td>4</td><td>It must <i>not</i> flag them: a negation, an already-resolved request, a Czech note, a vague "VIP"</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:8px">The AI check's instructions contain no examples from this set; otherwise the score would be meaningless. AI results are saved per run and grouped by test-set version and prompt version, so only comparable runs are compared.</p>
+  </div></details>
+  <details class="more"><summary>What went wrong along the way</summary><div class="body">
+    <ul>
+      <li><b>The test answers almost leaked into the prompt.</b> The first draft of the instructions used examples copied from the test set (moved rooms, company pays, "does NOT want breakfast", VIP). The model would have been handed the answers. The AI flagged it itself before the first run; the prompt was rewritten in general terms.</li>
+      <li><b>My summary hid a 0.00 night.</b> The charges were added up into one total, so a free night explained in a note disappeared. The model reported a contradiction that, from what it was shown, was real. Every charge now goes on its own line.</li>
+      <li><b>One test case was ambiguous:</b> breakfast "included" <i>and</i> charged separately. The model's complaint was fair; the test case was fixed.</li>
+    </ul>
+  </div></details>
+</div>
+<div class="notes">
+  <li>"This is the part I'm proudest of. An AI feature is only as good as how you check it."</li>
+  <li>Walk the 4 boxes: a test set with traps, answers before code, repeat and version, check the input first.</li>
+  <li>Results: both catch everything; Opus has no false alarms, Haiku is 30× cheaper with one arguable false alarm.</li>
+  <li>Model swap: offline gate → shadow → live signal. Then the honest limit: 12 notes.</li>
 </div>
 </section>
 
@@ -746,31 +891,23 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
 <div class="wrap">
   <p class="eyebrow"><span class="n">3</span>Making it real</p>
   <h2>Measure what gets fixed, not what gets flagged.</h2>
-  <div class="grid g2" style="margin-top:22px">
-    <div class="card pink">
-      <div class="k" style="color:var(--pink-ink)">North star <span class="tag me">my proposal</span></div>
-      <h3 style="font-size:22px">% of high-severity items fixed before the shift ends</h3>
-      <p class="small muted" style="margin:0">Already measurable without a click: an item in the shift's first run that's gone by its last run.</p>
-      <div class="k" style="margin-top:16px">Guardrails</div>
-      <ul class="small" style="margin:0">
-        <li>Dismissal rate per rule under 30% (otherwise the rule is noise)</li>
-        <li>Items per shift stay small enough to act on</li>
-        <li>Runs per shift: do people keep using it?</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="k">Pilot <span class="tag me">my proposal</span></div>
-      <ol class="small" style="margin:6px 0 0;padding-left:18px">
-        <li><b>Silent baseline, 2 weeks.</b> The check runs and records what it <i>would</i> flag, showing nothing. That gives the baseline error volume and the false-alarm rate, checked with the hotel.</li>
-        <li><b>Visible, 4 weeks</b> in 3–5 hotels with several front-desk shifts that don't overlap (small hotels sort things out verbally).</li>
-        <li><b>Weekly iteration:</b> "Wrong" and "OK here" per rule → tune the rule, turn it off, or make it a property setting.</li>
-      </ol>
-    </div>
+  <div class="k" style="margin-top:18px">From prototype to rollout <span class="tag me">my proposal</span></div>
+  <div class="journey" style="margin-top:14px">
+    <div class="js done"><h3>Test set</h3><span class="small muted">26 invented reservations, AI and rules</span><div class="gate"><b>To move on</b>Every contradiction caught, traps stay quiet ✓</div></div>
+    <div class="js now"><h3>Real hotel notes</h3><span class="small muted">A second test set from a hotel (asked)</span><div class="gate"><b>To move on</b>Pick the model by false-alarm rate</div></div>
+    <div class="js"><h3>Silent pilot · 2 weeks</h3><span class="small muted">Runs every shift, shows nothing</span><div class="gate"><b>To move on</b>Baseline measured; the hotel confirms false alarms are rare</div></div>
+    <div class="js"><h3>Visible pilot · 4 weeks</h3><span class="small muted">3–5 hotels with several front-desk shifts</span><div class="gate"><b>To move on</b>Fixed-before-shift-end up vs baseline; no rule dismissed &gt; 30%</div></div>
+    <div class="js"><h3>Rollout per property</h3><span class="small muted">Switched on hotel by hotel</span><div class="gate"><b>Ongoing</b>Weekly rule tuning; any new model goes back through steps 1–3</div></div>
   </div>
-  <div class="grid g3" style="margin-top:18px">
-    <div class="card"><div class="k">Adoption</div><p class="small" style="margin:0">Show the items where staff already look, e.g. the Smart Task Overview, not a new screen. Prompt at shift end. Unfixed items flow into the handover.</p></div>
-    <div class="card"><div class="k">Business case <span class="tag as">assumptions</span></div><p class="small" style="margin:0">Per hotel per year: <b>uncovered stays caught × amount at risk</b> + <b>night-shift minutes saved × hourly cost</b>. All four inputs come from the pilot, not from me guessing them now.</p></div>
-    <div class="card"><div class="k">The tension</div><p class="small" style="margin:0">The person who benefits (the clerk) isn't the buyer (the manager). Managers get anonymous trends by error type and channel. Test it: "Would you pay for trends without names?"</p></div>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card pink">
+      <div class="k" style="color:var(--pink-ink)">North star</div>
+      <p style="margin:0 0 6px;font-weight:700">% of high-severity items fixed before the shift ends</p>
+      <p class="small muted" style="margin:0">Measured without a click: on the list at the shift's first run, gone by its last.</p>
+    </div>
+    <div class="card"><div class="k">Guardrails</div><ul class="small" style="margin:0;padding-left:16px"><li>Dismissals per rule &lt; 30%</li><li>Items per shift small enough to act on</li><li>Runs per shift: still used?</li></ul></div>
+    <div class="card"><div class="k">Business case <span class="tag as">assumptions</span></div><p class="small" style="margin:0"><b>Uncovered stays caught × amount at risk</b> + <b>night-shift minutes saved × hourly cost</b>. The pilot measures all four.</p></div>
+    <div class="card"><div class="k">The tension</div><p class="small" style="margin:0">The clerk benefits; the manager buys. Managers get anonymous trends. Test: "Would you pay for trends without names?"</p></div>
   </div>
   <details class="more"><summary>How I'd validate before building more</summary><div class="body">
     <ul>
@@ -783,7 +920,7 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
 </div>
 <div class="notes">
   <li>North star: fixed before the shift ends. Flagged doesn't matter; fixed does.</li>
-  <li>Silent mode first: baseline plus false alarms, with no risk to staff.</li>
+  <li>Walk the five steps left to right. Each has a result to hit before the next. Silent pilot first: baseline plus false alarms, with no risk to staff.</li>
   <li>Business case: a formula, not a made-up number. The pilot fills it in.</li>
   <li>Name the buyer tension before they do.</li>
 </div>
