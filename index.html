@@ -714,16 +714,6 @@ Notes:
       <tr><td>Pre-authorisations</td><td>0 returned</td><td>Their shape is <b>still unverified</b>; rule 6 relies on the docs for them</td></tr>
     </table>
   </div></details>
-  <details class="more"><summary>If Mews built it: the production version <span class="tag me">my design, not built</span></summary><div class="body">
-    <ol>
-      <li><b>Trigger:</b> the end of each shift, from the property's own shift times, plus a manual "Run check". One job per property, in a queue.</li>
-      <li><b>Data:</b> as a native feature it reads Mews's own data, not the public API, and can keep a shift's snapshot fresh from change events instead of re-reading everything.</li>
-      <li><b>Rules:</b> cheap, run in-process, with settings per property (required fields, rates to skip, what "OK here" has taught it).</li>
-      <li><b>AI calls:</b> only reservations whose notes are new or changed this shift (an unchanged note was already checked), sent through a rate-limited queue with retries and a cost budget per property. Start with the cheaper model; whether a bigger model should double-check high-severity findings is something to measure, not assume.</li>
-      <li><b>Output:</b> into the place staff already look (e.g. the Smart Task Overview). Unfixed items feed the handover or logbook.</li>
-      <li><b>Health:</b> the same events the prototype records, sent to Mews's monitoring, with alerts on AI failure rate, cost, items per shift and dismissals per rule. No staff identity in any of it.</li>
-    </ol>
-  </div></details>
 </div>
 <div class="notes">
   <li>Left: "I read the API before writing rules, and what it lacks changed the design." Pick two rows: no balance, negative payments.</li>
@@ -821,6 +811,13 @@ Notes:
       </ul>
     </div>
   </div>
+  <details class="more"><summary>How the production version would handle it <span class="tag me">my design, not built</span></summary><div class="body">
+    <ul>
+      <li><b>Triggered at each shift's end</b>, from the property's own shift times, as one job per hotel in a queue, so 1,000 hotels don't all hit the AI or the API at the same moment.</li>
+      <li><b>Reads Mews's own data</b>, not the public API, and keeps a shift's snapshot fresh from change events instead of re-reading everything every run.</li>
+      <li><b>Only new or changed notes go to the AI</b> (a note already checked isn't sent again), through a rate-limited queue with retries and a cost budget per hotel. This is the main lever on the AI cost below.</li>
+    </ul>
+  </div></details>
   <details class="more"><summary>How the cost estimate is built</summary><div class="body">
     <p>1,000 hotels × ~15 reservations with notes × 3 shifts ≈ <b>45,000 AI calls a day</b>. Measured cost per call on the test set: Opus ~$0.006, Haiku ~$0.0002. That gives <b>~$270/day vs ~$10/day</b>.</p>
     <p><span class="tag as">assumption</span> "15 reservations with notes per hotel per shift" is my guess; the first thing to measure in a pilot. Only reservations <i>with notes</i> go to the AI, so cost follows notes, not hotel size.</p>
@@ -890,7 +887,7 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
   <div class="k" style="margin-top:18px">From prototype to rollout <span class="tag me">my proposal</span></div>
   <div class="journey" style="margin-top:14px">
     <div class="js done"><h3>Test set</h3><span class="small muted">26 invented reservations, AI and rules</span><div class="gate"><b>To move on</b>Every contradiction caught, traps stay quiet ✓</div></div>
-    <div class="js now"><h3>Real hotel notes</h3><span class="small muted">A second test set from a hotel (asked)</span><div class="gate"><b>To move on</b>Pick the model by false-alarm rate</div></div>
+    <div class="js now"><h3>Real hotel notes + interviews</h3><span class="small muted">A second test set from a hotel (asked), and 5 interviews with current night staff</span><div class="gate"><b>To move on</b>Pick the model by false-alarm rate</div></div>
     <div class="js"><h3>Silent pilot · 2 weeks</h3><span class="small muted">Runs every shift, shows nothing</span><div class="gate"><b>To move on</b>Baseline measured; the hotel confirms false alarms are rare</div></div>
     <div class="js"><h3>Visible pilot · 4 weeks</h3><span class="small muted">3–5 hotels with several front-desk shifts</span><div class="gate"><b>To move on</b>Fixed-before-shift-end up vs baseline; no rule dismissed &gt; 30%</div></div>
     <div class="js"><h3>Rollout per property</h3><span class="small muted">Switched on hotel by hotel</span><div class="gate"><b>Ongoing</b>Weekly rule tuning; any new model goes back through steps 1–3</div></div>
@@ -905,14 +902,6 @@ Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift
     <div class="card"><div class="k">Business case <span class="tag as">assumptions</span></div><p class="small" style="margin:0"><b>Uncovered stays caught × amount at risk</b> + <b>night-shift minutes saved × hourly cost</b>. The pilot measures all four.</p></div>
     <div class="card"><div class="k">The tension</div><p class="small" style="margin:0">The clerk benefits; the manager buys. Managers get anonymous trends. Test: "Would you pay for trends without names?"</p></div>
   </div>
-  <details class="more"><summary>How I'd validate before building more</summary><div class="body">
-    <ul>
-      <li><b>Real notes from a hotel</b> (asked a contact, waiting): a second, realistic test set. Choose Opus vs Haiku by false-alarm rate on it.</li>
-      <li><b>5 interviews with current night staff</b> in hotels with several shifts: "What did you fix from the last shift, and how did you find it?" My first round was mostly people 10+ years out of hotels.</li>
-      <li><b>Rule 6 on real data:</b> how often are pre-authorisations linked to the reservation? If they're not, the rule can only match by guest.</li>
-      <li><b>Read the Mews Community daily-audit thread in full</b> for what hotels already check by hand.</li>
-    </ul>
-  </div></details>
 </div>
 <div class="notes">
   <li>North star: fixed before the shift ends. Flagged doesn't matter; fixed does.</li>
