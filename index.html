@@ -122,6 +122,7 @@
   .decision .d{font-weight:700}
   @media (max-width:860px){.decision{grid-template-columns:1fr}}
 
+  section.slide.hero{background:var(--ink)}
   .hero{background:var(--ink);color:#fff;padding:110px 0 90px!important;border-top:0!important}
   .hero .eyebrow{color:#ff9ab6}
   .hero h1{color:#fff;max-width:920px}
@@ -163,7 +164,7 @@
   #hud i{display:block;height:100%;background:var(--pink);transition:width .3s}
   #hudtxt{display:none;position:fixed;bottom:12px;right:18px;z-index:30;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
   body.present #hud, body.present #hudtxt{display:block}
-  body.present section.hero.active ~ #hudtxt{color:#fff}
+  body.present section.hero.active ~ #hudtxt{color:#b8b4d4;background:transparent;border-color:rgba(255,255,255,.25)}
 
   /* ===== notes window ===== */
   body.notesview > *:not(#notesapp){display:none!important}
@@ -683,6 +684,48 @@ Notes:
     <p>1,000 hotels × ~15 reservations with notes × 3 shifts ≈ <b>45,000 AI calls a day</b>. Measured cost per call on the test set: Opus ~$0.006, Haiku ~$0.0002. That gives <b>~$270/day vs ~$10/day</b>.</p>
     <p><span class="tag as">assumption</span> "15 reservations with notes per hotel per shift" is my guess; the first thing to measure in a pilot. Only reservations <i>with notes</i> go to the AI, so cost follows notes, not hotel size.</p>
   </div></details>
+  <details class="more"><summary>The real numbers: <code>make stats</code> on my machine, 3 Dec</summary><div class="body">
+    <p class="small"><span class="tag as">read this first</span> These are <b>my own practice runs</b> while building, not real users. The "dismissed 100%" lines are me clicking the buttons to test them. What matters is that every number below is recorded automatically, so a pilot hotel would produce the same report from day one.</p>
+<pre><span class="c">$ make stats</span>
+
+== In operation (every check run) ==
+Runs: 18 over 2 shift(s); 4.3 items per run on average; 1.7s per run
+AI: 7 runs, $0.0086 per run, $0.0601 total; failed calls 0/38 (0%)
+
+Items shown, by check:
+  no_card              rule high   shown 25x in 16 run(s)
+  note_contradiction   ai   high   shown 10x in 6 run(s)
+  registration         rule medium shown 10x in 10 run(s)
+  arrival_no_show      rule medium shown 9x in 9 run(s)
+  due_out_in_house     rule high   shown 8x in 8 run(s)
+  zero_price_no_note   rule medium shown 8x in 8 run(s)
+  stay_not_covered     rule high   shown 5x in 5 run(s)
+  note_contradiction   ai   medium shown 2x in 2 run(s)
+
+Resolved during the shift (gone by the shift's last run): 1/6 (17%) over 2 shift(s) with 2+ runs
+
+== Feedback on items (fixed / OK here / wrong) ==
+  no_card              fixed 0, OK here 2, wrong 0 (dismissed 100%)
+  zero_price_no_note   fixed 1, OK here 0, wrong 0 (dismissed 0%)
+  stay_not_covered     fixed 0, OK here 1, wrong 0 (dismissed 100%)
+  registration         fixed 0, OK here 0, wrong 1 (dismissed 100%)
+
+== Test-set evaluations of the AI check (runs/*.json) ==
+  [test set 6f1ea39a, AI check b1277185] claude-haiku-5-5 (medium), 3 runs: caught 9/9, false alarms per run [1, 0, 1], $0.0024 per run
+  [test set 6f1ea39a, AI check b1277185] claude-opus-5-5 (medium), 3 runs: caught 9/9, false alarms per run [0, 0, 0], $0.0702 per run
+  [test set 9b2e6cc0, AI check 3b95cee9] claude-opus-5-5 (medium), 1 runs: caught 3/3, false alarms per run [0], $0.0699 per run
+  [test set 9b2e6cc0, AI check 3b95cee9] claude-haiku-5-5 (medium), 2 runs: caught 6/6, false alarms per run [1, 1], $0.0025 per run
+  [test set pre-fix, AI check pre-fix] claude-haiku-5-5 (medium), 1 runs: caught 3/3, false alarms per run [2], $0.0024 per run
+</pre>
+    <table style="margin-top:10px">
+      <tr><th>Line</th><th>Production question it answers</th></tr>
+      <tr><td>failed calls 0/38</td><td>Is the AI part healthy? (alert above 5%)</td></tr>
+      <tr><td>items per run · 1.7 s per run</td><td>Is the list still small and fast? (alert on a jump for one hotel)</td></tr>
+      <tr><td>Resolved during the shift</td><td>The north star: do items get fixed before people leave?</td></tr>
+      <tr><td>dismissed % per rule</td><td>Is a rule noise? (above 30% → tune it, turn it off, or make it a setting)</td></tr>
+      <tr><td>evaluations by version</td><td>Did a prompt or model change make the AI worse? Only same-version runs are compared</td></tr>
+    </table>
+  </div></details>
   <details class="more"><summary>What live mode taught me that the docs didn't</summary><div class="body">
     <ul>
       <li><b>Payments are negative on the bill.</b> The rule assumed positive amounts; a live read-only call showed −10,000.00. Fixed, and the tests now fail if the sign breaks.</li>
@@ -693,7 +736,7 @@ Notes:
 </div>
 <div class="notes">
   <li>Tests: 36, answers written first, rules broken on purpose.</li>
-  <li>Health: already recorded per run. Alerts are my proposal.</li>
+  <li>Health: already recorded per run. Alerts are my proposal. If asked for proof: press M and open "The real numbers". Point at 0/38 failed, resolved during the shift, dismissed % per rule. Say: these are my practice runs.</li>
   <li>What breaks first: AI cost and model choice. Then rule noise on real data. Say "29 of 31".</li>
   <li>"I don't know yet" about pre-auths, and how I'd find out.</li>
 </div>
